@@ -1,0 +1,182 @@
+/* Walkway Trends — front-end behaviour
+   - Renders look rails and count blocks from data.js
+   - Gender toggle filtering
+   - Like buttons: local state + POST/GET /api/like (stub) with graceful fallback */
+"use strict";
+
+/* ---------- likes ---------- */
+const LikeStore = (() => {
+  const TOKEN_KEY = "wt_visitor_token";
+  const LIKED_KEY = "wt_liked";
+  const DELTA_KEY = "wt_like_deltas";
+  let token = localStorage.getItem(TOKEN_KEY);
+  if(!token){
+    token = "v-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem(TOKEN_KEY, token);
+    document.cookie = "wt_visitor=" + token + "; path=/; max-age=31536000; SameSite=Lax";
+  }
+  const liked = new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]"));
+  const deltas = JSON.parse(localStorage.getItem(DELTA_KEY) || "{}");
+  const apiCounts = {}; /* filled from GET /api/like when available */
+
+  function save(){
+    localStorage.setItem(LIKED_KEY, JSON.stringify([...liked]));
+    localStorage.setItem(DELTA_KEY, JSON.stringify(deltas));
+  }
+  function count(id, base){
+    if(id in apiCounts) return apiCounts[id];
+    return base + (deltas[id] || 0);
+  }
+  function isLiked(id){ return liked.has(id); }
+  async function sync(ids){
+    try{
+      const r = await fetch("/api/like?ids=" + encodeURIComponent(ids.join(",")), { headers:{ "Accept":"application/json" } });
+      if(!r.ok) return;
+      const data = await r.json();
+      if(data && data.counts) Object.assign(apiCounts, data.counts);
+    }catch(e){ /* API not deployed yet — local counts only */ }
+  }
+  async function toggle(id, base){
+    const nowLiked = !liked.has(id);
+    if(nowLiked){ liked.add(id); deltas[id] = (deltas[id]||0) + 1; }
+    else { liked.delete(id); deltas[id] = (deltas[id]||0) - 1; }
+    save();
+    try{
+      const r = await fetch("/api/like", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ id:id, liked:nowLiked, token:token }),
+      });
+      if(r.ok){
+        const data = await r.json();
+        if(data && typeof data.count === "number") apiCounts[id] = data.count;
+      }
+    }catch(e){ /* offline / not deployed — local state already updated */ }
+    return count(id, base);
+  }
+  return { count, isLiked, toggle, sync, token };
+})();
+
+function likeButtonHTML(look){
+  const c = LikeStore.count(look.id, look.likes);
+  const likedCls = LikeStore.isLiked(look.id) ? " liked" : "";
+  return '<button class="like-btn' + likedCls + '" data-like="' + look.id + '" data-base="' + look.likes + '" aria-pressed="' + LikeStore.isLiked(look.id) + '">' +
+    '<span class="heart">♥</span><span class="like-count">' + c + '</span></button>';
+}
+function bindLikes(root){
+  root.querySelectorAll("[data-like]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-like");
+      const base = parseInt(btn.getAttribute("data-base"), 10) || 0;
+      const c = await LikeStore.toggle(id, base);
+      btn.querySelector(".like-count").textContent = c;
+      btn.classList.toggle("liked", LikeStore.isLiked(id));
+      btn.setAttribute("aria-pressed", LikeStore.isLiked(id));
+    });
+  });
+}
+
+/* ---------- look cards / rails ---------- */
+function lookCardHTML(look){
+  return '<article class="card" data-gender="' + look.gender + '">' +
+    '<div class="card-media"><span class="badge badge-snap">Snap</span>' +
+      '<div class="ph ph-tone-' + look.tone + '"><span class="ph-city">' + look.cityName + '</span>' +
+      '<span class="ph-area">' + look.area + '</span></div></div>' +
+    '<div class="card-body"><p class="card-items">' + look.items + '</p>' +
+      '<div class="card-meta"><span class="card-src">' + look.source + '</span><span>' + look.gender + '</span></div>' +
+      likeButtonHTML(look) +
+    '</div></article>';
+}
+function renderRails(){
+  document.querySelectorAll("[data-rail]").forEach(rail => {
+    const city = WT_CITIES.find(c => c.id === rail.getAttribute("data-rail"));
+    if(!city) return;
+    rail.innerHTML = wtLooks(city).map(lookCardHTML).join("");
+  });
+  bindLikes(document);
+}
+
+/* ---------- gender toggle ---------- */
+function initGenderToggle(){
+  const bar = document.querySelector(".gender-toggle");
+  if(!bar) return;
+  bar.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      bar.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const g = btn.getAttribute("data-gender");
+      document.querySelectorAll("[data-gender-card-scope] .card, .rail .card").forEach(card => {
+        card.style.display = (g === "All" || card.getAttribute("data-gender") === g) ? "" : "none";
+      });
+      document.querySelectorAll("[data-city-section]").forEach(sec => {
+        const visible = sec.querySelectorAll('.card:not([style*="none"])').length;
+        const note = sec.querySelector(".empty-note");
+        if(note) note.classList.toggle("show", visible === 0);
+      });
+    });
+  });
+}
+
+/* ---------- count blocks ---------- */
+function countRowHTML(row){
+  const [name, stage, count, pct, change, bar] = row;
+  return '<div class="count-row"><span class="r-name">' + name + ' <span class="stage stage-' + stage.toLowerCase() + '">' + stage + '</span></span>' +
+    '<span class="r-num">' + count + '</span>' +
+    '<span class="r-meta">' + change + ' vs last week</span><span class="r-pct">' + pct + ' of looks</span>' +
+    '<span class="bar"><i style="width:' + bar + '%"></i></span></div>';
+}
+function renderCount(){
+  document.querySelectorAll("[data-count-grid]").forEach(grid => {
+    grid.innerHTML = WT_COUNT.map(cat =>
+      '<div class="cat"><h3>' + cat.title + '</h3><p class="cat-note">' + cat.note + '</p>' +
+      cat.rows.map(countRowHTML).join("") + '</div>'
+    ).join("");
+  });
+  document.querySelectorAll("[data-rising-list]").forEach(list => {
+    list.innerHTML = WT_RISING.map(r =>
+      '<div class="rising-item"><b>' + r[0] + '</b><span class="delta">' + r[1] + '</span></div>'
+    ).join("");
+  });
+}
+
+/* ---------- hero mode (Sunday best look) ---------- */
+function applyHeroMode(config){
+  const mode = config && config.heroMode ? config.heroMode : "ai";
+  const isSunday = new Date().getDay() === 0;
+  const useBest = mode === "best" || (mode === "auto" && isSunday);
+  if(!useBest) return;
+  const hero = document.querySelector("[data-hero]");
+  if(!hero) return;
+  hero.setAttribute("data-hero-mode", "best");
+  const kicker = hero.querySelector("[data-hero-kicker]");
+  const h1 = hero.querySelector("[data-hero-title]");
+  const lede = hero.querySelector("[data-hero-lede]");
+  const media = hero.querySelector("[data-hero-media]");
+  if(kicker) kicker.textContent = "Sunday · Best Look";
+  if(h1) h1.textContent = WT_BEST_LOOK.headline + ": " + WT_BEST_LOOK.city + ".";
+  if(lede) lede.textContent = "The most-liked street look of the week, as voted by readers.";
+  if(media){
+    media.innerHTML = '<div class="ph ph-tone-2"><span class="ph-city">' + WT_BEST_LOOK.city + '</span>' +
+      '<span class="ph-area">' + WT_BEST_LOOK.area + '</span></div>' +
+      '<span class="badge badge-best" style="position:absolute;top:12px;left:12px">Best Look</span>' +
+      '<div class="hero-cap"><b>' + WT_BEST_LOOK.items + '</b>' + WT_BEST_LOOK.source + ' · ♥ ' + WT_BEST_LOOK.likes + '</div>';
+  }
+}
+
+/* ---------- boot ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  renderRails();
+  renderCount();
+  initGenderToggle();
+  if(window.WT_SITE_CONFIG) applyHeroMode(window.WT_SITE_CONFIG);
+  const ids = [];
+  document.querySelectorAll("[data-like]").forEach(b => ids.push(b.getAttribute("data-like")));
+  if(ids.length){
+    LikeStore.sync(ids).then(() => {
+      document.querySelectorAll("[data-like]").forEach(btn => {
+        const base = parseInt(btn.getAttribute("data-base"), 10) || 0;
+        btn.querySelector(".like-count").textContent = LikeStore.count(btn.getAttribute("data-like"), base);
+      });
+    });
+  }
+});
