@@ -49,7 +49,7 @@ a{color:inherit}
 .badge-best{background:#fff;color:#000;border:1px solid #000}
 
 /* ---------- sticky filter bar ---------- */
-.filterbar{position:sticky;top:55px;z-index:55;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.filterbar{position:static;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .filterbar .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .city-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-width:0}
 .city-tabs::-webkit-scrollbar{display:none}
@@ -91,13 +91,15 @@ section.block{padding:30px 0 6px}
 .empty-note{display:none;padding:14px 2px;color:var(--grey);font-size:14px}
 .empty-note.show{display:block}
 
-/* ---------- real Instagram embed cards ---------- */
-.card-media.embed-media{aspect-ratio:auto;background:#fff}
-.ig-embed{display:block;margin:0 auto;width:100%}
-/* embed.js swaps the blockquote for an iframe.instagram-media; keep both
-   within the card width and let Instagram set the height (never clipped) */
-.card-media.embed-media .instagram-media{margin:0 auto !important;max-width:100% !important;min-width:0 !important}
+/* ---------- real Instagram embed cards ----------
+   Official /embed/ iframes fill the card's 3/4 media box as-is:
+   no clipping, no cropping, no transform of the embed itself. */
+.card-media.embed-media{background:#f2f2f0}
+.embed-slot{position:absolute;inset:0}
+.embed-slot iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .card-area{font-weight:800}
+a.card-src{text-decoration:none}
+a.card-src:hover{text-decoration:underline}
 
 /* ---------- AI trend section ---------- */
 .ai-section{background:var(--black);color:#fff;margin-top:34px;padding:34px 0 40px}
@@ -131,14 +133,24 @@ section.block{padding:30px 0 6px}
 .count-row .r-num{font-family:var(--serif);font-size:22px;font-weight:800;text-align:right;line-height:1.1}
 .count-row .r-meta{font-size:12px;color:var(--grey)}
 .count-row .r-pct{font-size:12px;color:var(--grey);text-align:right}
-.stage{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#eee}
-.stage-peak{background:#000;color:#fff}
-.stage-rising{background:#dff5e6;color:#0a6b32}
-.stage-emerging{background:#ffe9d6;color:#9a4a00}
-.stage-declining{background:#f3f3f3;color:#777}
 .bar{grid-column:1/-1;height:5px;background:#eee;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:#000;border-radius:99px}
 .flow-line{margin-top:16px;font-weight:700;font-size:14px}
+
+/* count panels: city tabs, intros, palette rows, footnotes */
+.count-tabs{margin-top:16px}
+.count-panel[hidden]{display:none}
+.count-intro{font-size:14px;color:#333;max-width:68ch;margin-top:8px}
+.count-group{font-family:var(--serif);font-size:20px;font-weight:800;margin:24px 0 2px}
+.count-base{font-size:12px;color:var(--grey);font-weight:600}
+.count-foot{font-size:12px;color:var(--grey);margin-top:14px;max-width:72ch}
+.cat-foot{font-size:12px;color:var(--grey);margin-top:10px}
+.pal-sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.18);vertical-align:-2px;margin-right:7px}
+.pal-hex{color:var(--grey);font-size:11px;font-weight:600;margin-left:6px}
+.pal-strip{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pal-shade{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--grey);font-weight:600}
+.pal-shade i{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.18);display:block}
+.shared-note{font-weight:600;color:var(--grey);white-space:nowrap}
 
 /* ---------- rising / compare ---------- */
 .rising-list{display:grid;gap:10px;margin-top:14px}
@@ -167,7 +179,6 @@ table.compare th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;co
 .page-body p,.page-body li{font-size:15px;color:#222}
 .page-body p{margin:8px 0}
 .page-body ul{margin:8px 0 8px 20px}
-.sample-flag{display:inline-block;background:#fff3e0;border:1px solid var(--orange);color:#9a4a00;font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 10px;text-transform:uppercase;margin-top:14px}
 
 /* ---------- footer ---------- */
 footer.site-foot{background:var(--black);color:#ccc;margin-top:44px;padding:34px 0 22px;font-size:13px}
@@ -178,4 +189,3 @@ footer a{color:#ccc;text-decoration:none}
 footer a:hover{color:#fff}
 .foot-links{list-style:none;display:grid;gap:5px}
 .foot-bottom{border-top:1px solid #2a2a2a;margin-top:22px;padding-top:14px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;color:#999;font-size:12px}
-.sample-disclaimer{color:#ffb27a}

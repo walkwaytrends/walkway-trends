@@ -39,53 +39,51 @@
 
 <main class="wrap">
   <section class="block" data-city-section>
-    <div class="sec-head"><h2>London</h2><span class="sub">Tuesdays · n = 84 counted this week</span></div>
-    <p class="sec-note">Plaid is cooling off in London; layering is doing the work instead.</p>
+    <div class="sec-head"><h2>London</h2><span class="sub">Tuesdays · n = 81 counted this week</span></div>
+    <p class="sec-note">Trousers and long coats beat casual — and camel / tan nearly matches black.</p>
     <div class="rail" data-rail="london"></div>
     <p class="empty-note">No looks match this filter yet this week.</p>
   </section>
   <section class="block" id="count">
-    <div class="sec-head"><h2>This Week's Count</h2><span class="sub">All five cities · Nov 30 – Dec 6, 2026</span></div>
-    <p class="n-line">n = 572 · Tokyo 132 · Paris 96 · London 84 · New York 148 · Seoul 112</p>
-    <div class="cat-grid" data-count-grid></div>
+    <div class="sec-head"><h2>This Week's Count</h2><span class="sub">All five cities · Nov 28 – Dec 5, 2026</span></div>
+    <div data-count-block data-default="london"></div>
     <p class="sec-note" style="margin-top:12px">Materials are counted by look. <a href="method.html">How we count →</a> · <a href="compare.html">Compare the five cities →</a></p>
   </section>
 </main>
 
 <div class="ai-section" id="ai-trend">
   <div class="wrap">
-    <div class="sec-head"><h2>The Week, Rebuilt by AI</h2><span class="sub" style="color:#aaa">The week's top elements, rebuilt</span></div>
+    <div class="sec-head"><h2>The Week, Rebuilt by AI</h2><span class="sub" style="color:#aaa">Built from this week's counted elements</span></div>
     <div class="ai-grid">
       <article class="ai-card">
         <div class="card-media">
-          <img class="ph-img" src="assets/ai-women.webp" alt="AI-generated women's trend look">
+          <img class="ph-img" data-ai-img="women" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a woman in a black long coat and wide-leg trousers with a shoulder bag crossing a street">
           <span class="badge badge-ai" style="position:absolute;top:10px;left:10px;z-index:2">AI Trend</span>
         </div>
         <div class="card-body">
-          <h3>Long coat × wide-leg trousers</h3>
-          <p>Camel long coat, wide-leg trousers and loafers — the week's top women's combo.</p>
-          <div class="chips"><span class="chip">Long coats · 154 looks</span><span class="chip">Camel · 74 looks</span><span class="chip">Wide-leg trousers · 141 looks</span></div>
+          <h3>Black long coat × wide-leg trousers × shoulder bag</h3>
+          <p>Built from the week's verified elements: long coats lead women's layers in London (67%), New York (60%) and Paris (40%), black is No. 1 in every city, and the bag is a shoulder bag — the most-read bag type in this week's posts.</p>
+          <div class="chips"><span class="chip">Long coat · black</span><span class="chip">Wide-leg trousers</span><span class="chip">Shoulder bag</span></div>
           <p class="ai-note">AI-generated image — not a real person</p>
-          <button class="like-btn" data-like="ai-women" data-base="203"><span class="heart">♥</span><span class="like-count">203</span></button>
+          <button class="like-btn" data-like="ai-women" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
         </div>
       </article>
       <article class="ai-card">
         <div class="card-media">
-          <img class="ph-img" src="assets/ai-men.webp" alt="AI-generated men's trend look">
+          <img class="ph-img" data-ai-img="men" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a man in a camel-brown long wool coat and wide trousers with leather shoes and a scarf crossing a street">
           <span class="badge badge-ai" style="position:absolute;top:10px;left:10px;z-index:2">AI Trend</span>
         </div>
         <div class="card-body">
-          <h3>Leather jacket × wide-leg trousers</h3>
-          <p>Black leather jacket and wide-leg trousers — the week's top men's combo.</p>
-          <div class="chips"><span class="chip">Leather jackets · 104 looks</span><span class="chip">Wide-leg trousers · 141 looks</span><span class="chip">Sneakers · 118 looks</span></div>
+          <h3>Camel / brown long wool coat × wide trousers</h3>
+          <p>A camel-brown long wool coat over wide trousers, with leather shoes and a scarf — Paris men's tailoring (long overcoat 36%, leather shoes 45%, scarf 25%) meets London's long coats (43%) and trousers (58%).</p>
+          <div class="chips"><span class="chip">Long wool coat · camel / brown</span><span class="chip">Wide trousers</span><span class="chip">Leather shoes</span><span class="chip">Scarf</span></div>
           <p class="ai-note">AI-generated image — not a real person</p>
-          <button class="like-btn" data-like="ai-men" data-base="176"><span class="heart">♥</span><span class="like-count">176</span></button>
+          <button class="like-btn" data-like="ai-men" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
         </div>
       </article>
     </div>
   </div>
 </div>
-
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -115,12 +113,12 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 Walkway Trends · walkwaytrends.com</span>
-      <span class="sample-disclaimer">Counts and rankings are sample data — the street photos are real posts, embedded from Instagram.</span>
       <span><a href="about.html">About</a> · <a href="method.html">Method</a> · <a href="contact.html">Contact / Takedown</a> · <a href="privacy.html">Privacy Policy</a></span>
     </div>
   </div>
 </footer>
 <script src="assets/data.js"></script>
+<script src="assets/ai-images.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

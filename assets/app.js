@@ -1,8 +1,11 @@
 /* Walkway Trends — front-end behaviour
-   - Renders look rails: real Instagram embeds from assets/embeds-live.json,
-     falling back to the placeholder cards from data.js if the fetch fails
+   - Renders look rails from assets/embeds-live.json as official
+     Instagram /embed/ iframes (no clipping), ordered Men, Women,
+     Men, Women… within each city
    - Gender toggle filtering
-   - Like buttons: local state + POST/GET /api/like (stub) with graceful fallback */
+   - This Week's Count: tabbed panels (All Cities + per city) rendered
+     from the real counted data in data.js
+   - Like buttons: local state + POST/GET /api/like with graceful fallback */
 "use strict";
 
 /* ---------- likes ---------- */
@@ -66,6 +69,8 @@ function likeButtonHTML(look){
 }
 function bindLikes(root){
   root.querySelectorAll("[data-like]").forEach(btn => {
+    if(btn.dataset.bound) return;
+    btn.dataset.bound = "1";
     btn.addEventListener("click", async () => {
       const id = btn.getAttribute("data-like");
       const base = parseInt(btn.getAttribute("data-base"), 10) || 0;
@@ -75,95 +80,6 @@ function bindLikes(root){
       btn.setAttribute("aria-pressed", LikeStore.isLiked(id));
     });
   });
-}
-
-/* ---------- look cards / rails ---------- */
-function esc(s){
-  return String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[ch]));
-}
-function lookCardHTML(look){
-  return '<article class="card" data-gender="' + look.gender + '">' +
-    '<div class="card-media"><span class="badge badge-snap">Snap</span>' +
-      '<div class="ph ph-tone-' + look.tone + '"><span class="ph-city">' + look.cityName + '</span>' +
-      '<span class="ph-area">' + look.area + '</span></div></div>' +
-    '<div class="card-body"><p class="card-items">' + look.items + '</p>' +
-      '<div class="card-meta"><span class="card-src">' + look.source + '</span><span>' + look.gender + '</span></div>' +
-      likeButtonHTML(look) +
-    '</div></article>';
-}
-function renderPlaceholderRails(){
-  document.querySelectorAll("[data-rail]").forEach(rail => {
-    const city = WT_CITIES.find(c => c.id === rail.getAttribute("data-rail"));
-    if(!city) return;
-    rail.innerHTML = wtLooks(city).map(lookCardHTML).join("");
-  });
-  afterRailsRender();
-}
-
-/* ----- real Instagram embeds (assets/embeds-live.json) ----- */
-function igShortcode(url){
-  const m = String(url || "").match(/instagram\.com\/(?:p|reel)\/([A-Za-z0-9_-]+)/);
-  return m ? m[1] : null;
-}
-/* Official embed.js, loaded once. It converts the blockquotes below into
-   caption-less iframes at Instagram's natural height (no fixed height here). */
-let igEmbedScriptRequested = false;
-function processIgEmbeds(){
-  if(window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === "function"){
-    window.instgrm.Embeds.process();
-  }
-}
-function ensureIgEmbedScript(){
-  if(window.instgrm && window.instgrm.Embeds){ processIgEmbeds(); return; }
-  if(igEmbedScriptRequested) return;
-  igEmbedScriptRequested = true;
-  const s = document.createElement("script");
-  s.src = "https://www.instagram.com/embed.js";
-  s.async = true;
-  s.onload = processIgEmbeds;
-  document.head.appendChild(s);
-}
-function embedCardHTML(post){
-  const code = igShortcode(post.url);
-  if(!code) return "";
-  const gender = post.gender === "men" ? "Men" : "Women";
-  const like = { id: "ig-" + code, likes: 0 };
-  const permalink = "https://www.instagram.com/p/" + code + "/?utm_source=ig_embed&utm_campaign=loading";
-  return '<article class="card card-embed" data-gender="' + gender + '">' +
-    '<div class="card-media embed-media"><span class="badge badge-snap">Snap</span>' +
-      '<blockquote class="instagram-media ig-embed" data-instgrm-permalink="' + permalink + '" data-instgrm-version="14" ' +
-      'style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;padding:0;width:99.375%;width:-webkit-calc(100% - 2px);width:calc(100% - 2px)">' +
-      '<div style="padding:16px"><a href="' + permalink + '" style="background:#FFFFFF;line-height:0;padding:0;text-align:center;text-decoration:none;width:100%" target="_blank" rel="noopener">View this post on Instagram</a></div></blockquote></div>' +
-    '<div class="card-body"><p class="card-items"><span class="card-area">' + esc(post.area) + '</span> · ' + esc(post.outfit) + '</p>' +
-      '<div class="card-meta"><span class="card-src">' + esc(post.account) + '</span><span>' + gender + '</span></div>' +
-      likeButtonHTML(like) +
-    '</div></article>';
-}
-function renderRealRails(posts){
-  const byCity = {};
-  (posts || []).forEach(p => { (byCity[p.city] = byCity[p.city] || []).push(p); });
-  document.querySelectorAll("[data-rail]").forEach(rail => {
-    const list = byCity[rail.getAttribute("data-rail")] || [];
-    /* Real posts only: a city with no verified posts gets an empty rail
-       (no placeholder cards) — the section's empty note explains it. */
-    rail.innerHTML = list.map(embedCardHTML).join("");
-  });
-  afterRailsRender();
-}
-function afterRailsRender(){
-  bindLikes(document);
-  applyGenderFilter(currentGender);
-  syncLikeCounts();
-  ensureIgEmbedScript();
-  processIgEmbeds();
-}
-function loadRealEmbeds(){
-  fetch("assets/embeds-live.json", { headers:{ "Accept":"application/json" } })
-    .then(r => { if(!r.ok) throw new Error("embeds fetch failed"); return r.json(); })
-    .then(posts => { if(Array.isArray(posts) && posts.length) renderRealRails(posts); })
-    .catch(e => { /* fetch failed — placeholder rails stay */ });
 }
 function syncLikeCounts(){
   const ids = [];
@@ -177,15 +93,103 @@ function syncLikeCounts(){
   });
 }
 
+/* ---------- helpers ---------- */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+}
+
+/* ---------- Instagram embeds (official /embed/ iframes) ---------- */
+function igShortcode(url){
+  const m = String(url || "").match(/instagram\.com\/(?:p|reel)\/([A-Za-z0-9_-]+)/);
+  return m ? m[1] : null;
+}
+/* Iframes are mounted lazily as cards approach the viewport, so a page
+   with 100 posts does not load 100 embeds at once. */
+let embedObserver = null;
+function mountEmbed(slot){
+  if(slot.getAttribute("data-mounted")) return;
+  slot.setAttribute("data-mounted", "1");
+  const f = document.createElement("iframe");
+  f.src = slot.getAttribute("data-src");
+  f.title = "Instagram post";
+  f.loading = "lazy";
+  f.setAttribute("allowtransparency", "true");
+  f.setAttribute("frameborder", "0");
+  f.setAttribute("scrolling", "no");
+  slot.appendChild(f);
+}
+function observeEmbeds(root){
+  const slots = (root || document).querySelectorAll(".embed-slot[data-src]:not([data-mounted])");
+  if(!("IntersectionObserver" in window)){ slots.forEach(mountEmbed); return; }
+  if(!embedObserver){
+    embedObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ mountEmbed(e.target); embedObserver.unobserve(e.target); }
+      });
+    }, { rootMargin: "600px 0px" });
+  }
+  slots.forEach(s => embedObserver.observe(s));
+}
+function embedSlotHTML(code){
+  return '<div class="embed-slot" data-src="https://www.instagram.com/p/' + code + '/embed/"></div>';
+}
+function embedCardHTML(post){
+  const code = igShortcode(post.url);
+  if(!code) return "";
+  const gender = post.gender === "men" ? "Men" : "Women";
+  const like = { id: "ig-" + code, likes: 0 };
+  return '<article class="card card-embed" data-gender="' + gender + '">' +
+    '<div class="card-media embed-media"><span class="badge badge-snap">Snap</span>' +
+      embedSlotHTML(code) + '</div>' +
+    '<div class="card-body"><p class="card-items"><span class="card-area">' + esc(post.area) + '</span> · ' + esc(post.outfit) + '</p>' +
+      '<div class="card-meta"><a class="card-src" href="' + esc(post.url) + '" target="_blank" rel="noopener">' + esc(post.account) + '</a><span>' + gender + '</span></div>' +
+      likeButtonHTML(like) +
+    '</div></article>';
+}
+/* All view order rule: Men, Women, Men, Women… within each city. */
+function alternateGenders(list){
+  const men = list.filter(p => p.gender === "men");
+  const women = list.filter(p => p.gender !== "men");
+  const out = [];
+  const n = Math.max(men.length, women.length);
+  for(let i = 0; i < n; i++){
+    if(men[i]) out.push(men[i]);
+    if(women[i]) out.push(women[i]);
+  }
+  return out;
+}
+function renderRealRails(posts){
+  const byCity = {};
+  (posts || []).forEach(p => { (byCity[p.city] = byCity[p.city] || []).push(p); });
+  document.querySelectorAll("[data-rail]").forEach(rail => {
+    const list = alternateGenders(byCity[rail.getAttribute("data-rail")] || []);
+    rail.innerHTML = list.map(embedCardHTML).join("");
+  });
+  afterRailsRender();
+}
+function afterRailsRender(){
+  bindLikes(document);
+  applyGenderFilter(currentGender);
+  syncLikeCounts();
+  observeEmbeds(document);
+}
+function loadRealEmbeds(){
+  fetch("assets/embeds-live.json", { headers:{ "Accept":"application/json" } })
+    .then(r => { if(!r.ok) throw new Error("embeds fetch failed"); return r.json(); })
+    .then(posts => { if(Array.isArray(posts) && posts.length) renderRealRails(posts); else updateEmptyNotes(); })
+    .catch(e => { updateEmptyNotes(); });
+}
+
 /* ---------- gender toggle ---------- */
 let currentGender = "All";
 function applyGenderFilter(g){
   currentGender = g;
-  document.querySelectorAll("[data-gender-card-scope] .card, .rail .card").forEach(card => {
+  document.querySelectorAll(".card[data-gender]").forEach(card => {
     card.style.display = (g === "All" || card.getAttribute("data-gender") === g) ? "" : "none";
   });
   updateEmptyNotes();
-  processIgEmbeds();
 }
 function updateEmptyNotes(){
   document.querySelectorAll("[data-city-section]").forEach(sec => {
@@ -206,33 +210,90 @@ function initGenderToggle(){
   });
 }
 
-/* ---------- count blocks ---------- */
+/* ---------- This Week's Count (tabbed panels, real data) ---------- */
+function fmtPct(p){
+  return (p % 1 === 0 ? String(p) : p.toFixed(1)) + "% of looks";
+}
 function countRowHTML(row){
-  const [name, stage, count, pct, change, bar] = row;
-  return '<div class="count-row"><span class="r-name">' + name + ' <span class="stage stage-' + stage.toLowerCase() + '">' + stage + '</span></span>' +
-    '<span class="r-num">' + count + '</span>' +
-    '<span class="r-meta">' + change + ' vs last week</span><span class="r-pct">' + pct + ' of looks</span>' +
-    '<span class="bar"><i style="width:' + bar + '%"></i></span></div>';
+  let name = esc(row.name);
+  if(row.sw){
+    name = '<span class="pal-sw" style="background:' + row.sw + '"></span>' + name +
+      '<span class="pal-hex">' + row.sw + '</span>';
+  }
+  let h = '<div class="count-row"><span class="r-name">' + name + '</span>' +
+    '<span class="r-num">' + row.count + '</span>' +
+    '<span class="r-meta">' + esc(row.note || "") + '</span>' +
+    '<span class="r-pct">' + (row.pct == null ? "" : fmtPct(row.pct)) + '</span>';
+  if(row.pct != null) h += '<span class="bar"><i style="width:' + row.pct + '%"></i></span>';
+  if(row.shades){
+    h += '<span class="pal-strip">' + row.shades.map(s =>
+      '<span class="pal-shade"><i style="background:' + s[1] + '"></i>' + esc(s[0]) + '</span>').join("") + '</span>';
+  }
+  return h + '</div>';
+}
+function catHTML(cat){
+  return '<div class="cat"><h3>' + cat.title + '</h3><p class="cat-note">' + cat.note + '</p>' +
+    cat.rows.map(countRowHTML).join("") +
+    (cat.foot ? '<p class="cat-foot">' + esc(cat.foot) + '</p>' : "") + '</div>';
+}
+function panelHTML(id){
+  const p = WT_COUNT_PANELS[id];
+  if(!p) return "";
+  let h = '<div class="count-lede"><span class="big">' + p.heroNum + '</span>' +
+    '<span class="big-lab">' + esc(p.heroLabel) + '</span></div>' +
+    '<p class="n-line">' + esc(p.nLine) + '</p>';
+  if(p.intro) h += '<p class="count-intro">' + esc(p.intro) + '</p>';
+  p.groups.forEach(g => {
+    if(g.label) h += '<h3 class="count-group">' + esc(g.label) + '</h3>';
+    if(g.base) h += '<p class="count-base">' + esc(g.base) + '</p>';
+    h += '<div class="cat-grid">' + g.cats.map(catHTML).join("") + '</div>';
+  });
+  if(p.foot) h += '<p class="count-foot">' + esc(p.foot) + '</p>';
+  return h;
 }
 function renderCount(){
-  document.querySelectorAll("[data-count-grid]").forEach(grid => {
-    grid.innerHTML = WT_COUNT.map(cat =>
-      '<div class="cat"><h3>' + cat.title + '</h3><p class="cat-note">' + cat.note + '</p>' +
-      cat.rows.map(countRowHTML).join("") + '</div>'
-    ).join("");
+  document.querySelectorAll("[data-count-block]").forEach(block => {
+    const def = block.getAttribute("data-default") || "all";
+    block.innerHTML =
+      '<div class="city-tabs count-tabs" role="tablist" aria-label="Count by city">' +
+      WT_COUNT_TABS.map(t =>
+        '<button role="tab" data-count-tab="' + t[0] + '"' + (t[0] === def ? ' class="active" aria-selected="true"' : ' aria-selected="false"') + '>' + t[1] + '</button>'
+      ).join("") +
+      '</div><div class="count-panels">' +
+      WT_COUNT_TABS.map(t =>
+        '<div class="count-panel" data-panel="' + t[0] + '"' + (t[0] === def ? "" : " hidden") + '>' + panelHTML(t[0]) + '</div>'
+      ).join("") +
+      '</div>';
+    block.querySelectorAll("[data-count-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-count-tab");
+        block.querySelectorAll("[data-count-tab]").forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on);
+        });
+        block.querySelectorAll("[data-panel]").forEach(pn => {
+          pn.hidden = pn.getAttribute("data-panel") !== id;
+        });
+      });
+    });
   });
-  document.querySelectorAll("[data-rising-list]").forEach(list => {
-    list.innerHTML = WT_RISING.map(r =>
-      '<div class="rising-item"><b>' + r[0] + '</b><span class="delta">' + r[1] + '</span></div>'
+  document.querySelectorAll("[data-shared-list]").forEach(list => {
+    list.innerHTML = WT_SHARED.map(r =>
+      '<div class="rising-item"><b>' + esc(r[0]) + '</b><span class="shared-note">' + esc(r[1]) + '</span></div>'
     ).join("");
   });
 }
 
-/* ---------- hero mode (Sunday best look) ---------- */
+/* ---------- hero mode (Sunday best look) ----------
+   Active only when WT_SITE_CONFIG.bestLook carries a real, selected
+   look (chosen from the shared like counts). Without it, the AI hero
+   stays — no sample best look is shipped. */
 function applyHeroMode(config){
+  const best = config && config.bestLook;
   const mode = config && config.heroMode ? config.heroMode : "ai";
   const isSunday = new Date().getDay() === 0;
-  const useBest = mode === "best" || (mode === "auto" && isSunday);
+  const useBest = !!best && (mode === "best" || (mode === "auto" && isSunday));
   if(!useBest) return;
   const hero = document.querySelector("[data-hero]");
   if(!hero) return;
@@ -242,20 +303,47 @@ function applyHeroMode(config){
   const lede = hero.querySelector("[data-hero-lede]");
   const media = hero.querySelector("[data-hero-media]");
   if(kicker) kicker.textContent = "Sunday · Best Look";
-  if(h1) h1.textContent = WT_BEST_LOOK.headline + ": " + WT_BEST_LOOK.city + ".";
+  if(h1) h1.textContent = "Best Look of the Week: " + best.city + ".";
   if(lede) lede.textContent = "The most-liked street look of the week, as voted by readers.";
   if(media){
-    media.innerHTML = '<div class="ph ph-tone-2"><span class="ph-city">' + WT_BEST_LOOK.city + '</span>' +
-      '<span class="ph-area">' + WT_BEST_LOOK.area + '</span></div>' +
-      '<span class="badge badge-best" style="position:absolute;top:12px;left:12px">Best Look</span>' +
-      '<div class="hero-cap"><b>' + WT_BEST_LOOK.items + '</b>' + WT_BEST_LOOK.source + ' · ♥ ' + WT_BEST_LOOK.likes + '</div>';
+    media.innerHTML = embedSlotHTML(best.code) +
+      '<span class="badge badge-best" style="position:absolute;top:12px;left:12px;z-index:2">Best Look</span>' +
+      '<div class="hero-cap"><b>' + esc(best.items) + '</b>' + esc(best.source) + ' · ♥ ' + best.likes + '</div>';
+    observeEmbeds(media);
   }
+}
+
+/* ---------- AI TREND images (Base64 text edition) ----------
+   assets/ai-images.js carries the weekly AI images as Base64 text
+   (window.WT_AI_IMAGES) so the site can be deployed with text-only
+   pushes. Decode the strings back into the exact original WebP bytes
+   (no recompression, no resizing) and use Blob object URLs as the
+   <img> sources. */
+const aiImageURLs = {};
+function aiImageURL(key){
+  if(aiImageURLs[key]) return aiImageURLs[key];
+  const b64 = window.WT_AI_IMAGES && window.WT_AI_IMAGES[key];
+  if(!b64) return null;
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([bytes], { type:"image/webp" }));
+  aiImageURLs[key] = url;
+  return url;
+}
+function applyAiImages(){
+  document.querySelectorAll("img[data-ai-img]").forEach(img => {
+    const url = aiImageURL(img.getAttribute("data-ai-img"));
+    if(url) img.src = url;
+  });
 }
 
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  renderPlaceholderRails(); /* instant paint; replaced by real embeds when loaded */
+  applyAiImages();
   renderCount();
+  bindLikes(document);
+  syncLikeCounts();
   initGenderToggle();
   if(window.WT_SITE_CONFIG) applyHeroMode(window.WT_SITE_CONFIG);
   loadRealEmbeds();
