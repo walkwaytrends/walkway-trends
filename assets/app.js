@@ -183,7 +183,16 @@ function afterRailsRender(){
    and directly beneath it a thin progress bar. The bar's fill is the
    visible fraction of the rail and slides as the rail scrolls, ending
    flush right at the end of the rail. When a rail does not overflow
-   (nothing to swipe), hint and bar are hidden. */
+   (nothing to swipe), hint and bar are hidden.
+   PC support (owner decision): the same guide row carries ‹ ›
+   buttons at its right end. They sit outside the Instagram iframes,
+   so a mouse click always reaches them (clicks and wheel events over
+   a card are swallowed by the cross-origin iframe). A plain mouse
+   wheel over the rail's non-iframe parts is also converted to
+   horizontal scrolling — but only until the rail reaches its end in
+   that direction; past the end the wheel returns to scrolling the
+   page, so vertical page navigation is never trapped. Shift+wheel
+   keeps its native horizontal behaviour. */
 function updateRailGuide(rail){
   const g = rail._wtGuide;
   if(!g) return;
@@ -197,6 +206,26 @@ function updateRailGuide(rail){
   const progress = Math.min(1, Math.max(0, rail.scrollLeft / max));
   g.fill.style.width = (ratio * 100) + "%";
   g.fill.style.transform = "translateX(" + (progress * (1 - ratio) / ratio * 100) + "%)";
+  if(g.prevBtn) g.prevBtn.disabled = rail.scrollLeft <= 0;
+  if(g.nextBtn) g.nextBtn.disabled = rail.scrollLeft >= max - 1;
+}
+function scrollRailBy(rail, dir){
+  const step = Math.max(120, Math.round(rail.clientWidth * 0.8));
+  rail.scrollBy({ left: dir * step, behavior: "smooth" });
+}
+function onRailWheel(rail, e){
+  if(e.shiftKey) return; /* Shift+wheel: native horizontal scroll */
+  if(Math.abs(e.deltaX || 0) > Math.abs(e.deltaY || 0)) return; /* trackpad horizontal: native */
+  let delta = e.deltaY || 0;
+  if(!delta) return;
+  if(e.deltaMode === 1) delta *= 16; /* lines -> px */
+  else if(e.deltaMode === 2) delta *= rail.clientWidth; /* pages -> px */
+  const max = rail.scrollWidth - rail.clientWidth;
+  if(max <= 0) return;
+  const next = Math.min(max, Math.max(0, rail.scrollLeft + delta));
+  if(next === rail.scrollLeft) return; /* at the end in that direction: let the page scroll */
+  e.preventDefault();
+  rail.scrollLeft = next;
 }
 function updateAllRailGuides(){
   document.querySelectorAll(".rail").forEach(updateRailGuide);
@@ -207,19 +236,41 @@ function initRailGuides(){
     if(rail._wtGuide){ updateRailGuide(rail); return; }
     const wrap = document.createElement("div");
     wrap.className = "rail-guide";
-    wrap.setAttribute("aria-hidden", "true");
+    const row = document.createElement("div");
+    row.className = "rail-guide-row";
     const hint = document.createElement("div");
     hint.className = "rail-hint";
+    hint.setAttribute("aria-hidden", "true");
     hint.innerHTML = 'Swipe <span class="rail-hint-arrow">→</span>';
+    const nav = document.createElement("div");
+    nav.className = "rail-nav";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "rail-btn";
+    prevBtn.innerHTML = "‹";
+    prevBtn.setAttribute("aria-label", "Scroll looks back");
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "rail-btn";
+    nextBtn.innerHTML = "›";
+    nextBtn.setAttribute("aria-label", "Scroll looks forward");
+    prevBtn.addEventListener("click", () => scrollRailBy(rail, -1));
+    nextBtn.addEventListener("click", () => scrollRailBy(rail, 1));
+    nav.appendChild(prevBtn);
+    nav.appendChild(nextBtn);
+    row.appendChild(hint);
+    row.appendChild(nav);
     const bar = document.createElement("div");
     bar.className = "rail-progress";
+    bar.setAttribute("aria-hidden", "true");
     const fill = document.createElement("i");
     fill.className = "rail-progress-fill";
     bar.appendChild(fill);
-    wrap.appendChild(hint);
+    wrap.appendChild(row);
     wrap.appendChild(bar);
     rail.parentNode.insertBefore(wrap, rail.nextSibling);
-    rail._wtGuide = { wrap: wrap, fill: fill };
+    rail._wtGuide = { wrap: wrap, fill: fill, prevBtn: prevBtn, nextBtn: nextBtn };
+    rail.addEventListener("wheel", e => onRailWheel(rail, e), { passive: false });
     let ticking = false;
     rail.addEventListener("scroll", () => {
       if(ticking) return;

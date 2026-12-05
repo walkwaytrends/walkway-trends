@@ -24,6 +24,11 @@ a{color:inherit}
 .main-nav a{text-decoration:none;color:#ddd}
 .main-nav a:hover{color:#fff}
 @media(max-width:640px){.main-nav{display:none}}
+/* crosswalk strip along the header's bottom edge, as in the mockup:
+   diagonal black/white stripes (a zebra crossing seen at an angle).
+   Pure CSS (::after) so all 11 pages pick it up with no HTML change.
+   Decorative only; sits below the logo/nav row and never overlaps it. */
+.site-head::after{content:"";display:block;height:14px;background:repeating-linear-gradient(-45deg,var(--white) 0,var(--white) 26px,var(--black) 26px,var(--black) 52px);border-top:3px solid var(--black)}
 
 /* ---------- hero ---------- */
 .hero{background:var(--black);color:var(--white)}
@@ -72,10 +77,21 @@ section.block{padding:30px 0 6px}
 /* rail scroll guides: "Swipe →" hint at the rail's bottom-left with a
    thin progress bar directly beneath it (format adopted from the
    mockup). The native scrollbar is hidden above so the two never
-   double up. Fill width = visible fraction; it slides with scroll. */
+   double up. Fill width = visible fraction; it slides with scroll.
+   The guide row's right end carries ‹ › buttons for mouse users
+   (owner decision): white pills with a hairline border that invert
+   to black on hover, dimmed when the rail is at that end. They sit
+   below the rail, outside the Instagram iframes, so clicks reach
+   them. The whole guide (hint, buttons, bar) is hidden when the
+   rail does not overflow. */
 .rail-guide{margin:0 2px 8px}
-.rail-hint{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--grey);margin:0 0 6px}
+.rail-guide-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.rail-hint{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--grey)}
 .rail-hint-arrow{font-size:14px;line-height:1}
+.rail-nav{display:flex;gap:6px;flex:0 0 auto}
+.rail-btn{width:30px;height:30px;padding:0;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;font:700 17px/1 var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rail-btn:hover:not(:disabled){background:#000;color:#fff;border-color:#000}
+.rail-btn:disabled{opacity:.3;cursor:default}
 .rail-progress{height:3px;background:var(--line);border-radius:99px;overflow:hidden}
 .rail-progress-fill{display:block;height:100%;width:0;background:var(--ink);border-radius:99px}
 .card{flex:0 0 62%;max-width:250px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
