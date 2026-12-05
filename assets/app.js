@@ -107,14 +107,35 @@ function igShortcode(url){
   const m = String(url || "").match(/instagram\.com\/(?:p|reel)\/([A-Za-z0-9_-]+)/);
   return m ? m[1] : null;
 }
+/* Official embed.js, loaded once. It converts the blockquotes below into
+   caption-less iframes at Instagram's natural height (no fixed height here). */
+let igEmbedScriptRequested = false;
+function processIgEmbeds(){
+  if(window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === "function"){
+    window.instgrm.Embeds.process();
+  }
+}
+function ensureIgEmbedScript(){
+  if(window.instgrm && window.instgrm.Embeds){ processIgEmbeds(); return; }
+  if(igEmbedScriptRequested) return;
+  igEmbedScriptRequested = true;
+  const s = document.createElement("script");
+  s.src = "https://www.instagram.com/embed.js";
+  s.async = true;
+  s.onload = processIgEmbeds;
+  document.head.appendChild(s);
+}
 function embedCardHTML(post){
   const code = igShortcode(post.url);
   if(!code) return "";
   const gender = post.gender === "men" ? "Men" : "Women";
   const like = { id: "ig-" + code, likes: 0 };
+  const permalink = "https://www.instagram.com/p/" + code + "/?utm_source=ig_embed&utm_campaign=loading";
   return '<article class="card card-embed" data-gender="' + gender + '">' +
     '<div class="card-media embed-media"><span class="badge badge-snap">Snap</span>' +
-      '<iframe class="ig-embed" src="https://www.instagram.com/p/' + code + '/embed" loading="lazy" frameborder="0" scrolling="no" allowtransparency="true" title="Instagram post by ' + esc(post.account) + '"></iframe></div>' +
+      '<blockquote class="instagram-media ig-embed" data-instgrm-permalink="' + permalink + '" data-instgrm-version="14" ' +
+      'style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;padding:0;width:99.375%;width:-webkit-calc(100% - 2px);width:calc(100% - 2px)">' +
+      '<div style="padding:16px"><a href="' + permalink + '" style="background:#FFFFFF;line-height:0;padding:0;text-align:center;text-decoration:none;width:100%" target="_blank" rel="noopener">View this post on Instagram</a></div></blockquote></div>' +
     '<div class="card-body"><p class="card-items"><span class="card-area">' + esc(post.area) + '</span> · ' + esc(post.outfit) + '</p>' +
       '<div class="card-meta"><span class="card-src">' + esc(post.account) + '</span><span>' + gender + '</span></div>' +
       likeButtonHTML(like) +
@@ -135,6 +156,8 @@ function afterRailsRender(){
   bindLikes(document);
   applyGenderFilter(currentGender);
   syncLikeCounts();
+  ensureIgEmbedScript();
+  processIgEmbeds();
 }
 function loadRealEmbeds(){
   fetch("assets/embeds-live.json", { headers:{ "Accept":"application/json" } })
@@ -162,6 +185,7 @@ function applyGenderFilter(g){
     card.style.display = (g === "All" || card.getAttribute("data-gender") === g) ? "" : "none";
   });
   updateEmptyNotes();
+  processIgEmbeds();
 }
 function updateEmptyNotes(){
   document.querySelectorAll("[data-city-section]").forEach(sec => {
