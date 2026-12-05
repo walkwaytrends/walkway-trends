@@ -1,5 +1,6 @@
 /* Walkway Trends — front-end behaviour
-   - Renders look rails and count blocks from data.js
+   - Renders look rails: real Instagram embeds from assets/embeds-live.json,
+     falling back to the placeholder cards from data.js if the fetch fails
    - Gender toggle filtering
    - Like buttons: local state + POST/GET /api/like (stub) with graceful fallback */
 "use strict";
@@ -77,6 +78,11 @@ function bindLikes(root){
 }
 
 /* ---------- look cards / rails ---------- */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+}
 function lookCardHTML(look){
   return '<article class="card" data-gender="' + look.gender + '">' +
     '<div class="card-media"><span class="badge badge-snap">Snap</span>' +
@@ -87,16 +93,83 @@ function lookCardHTML(look){
       likeButtonHTML(look) +
     '</div></article>';
 }
-function renderRails(){
+function renderPlaceholderRails(){
   document.querySelectorAll("[data-rail]").forEach(rail => {
     const city = WT_CITIES.find(c => c.id === rail.getAttribute("data-rail"));
     if(!city) return;
     rail.innerHTML = wtLooks(city).map(lookCardHTML).join("");
   });
+  afterRailsRender();
+}
+
+/* ----- real Instagram embeds (assets/embeds-live.json) ----- */
+function igShortcode(url){
+  const m = String(url || "").match(/instagram\.com\/(?:p|reel)\/([A-Za-z0-9_-]+)/);
+  return m ? m[1] : null;
+}
+function embedCardHTML(post){
+  const code = igShortcode(post.url);
+  if(!code) return "";
+  const gender = post.gender === "men" ? "Men" : "Women";
+  const like = { id: "ig-" + code, likes: 0 };
+  return '<article class="card card-embed" data-gender="' + gender + '">' +
+    '<div class="card-media embed-media"><span class="badge badge-snap">Snap</span>' +
+      '<iframe class="ig-embed" src="https://www.instagram.com/p/' + code + '/embed" loading="lazy" frameborder="0" scrolling="no" allowtransparency="true" title="Instagram post by ' + esc(post.account) + '"></iframe></div>' +
+    '<div class="card-body"><p class="card-items"><span class="card-area">' + esc(post.area) + '</span> · ' + esc(post.outfit) + '</p>' +
+      '<div class="card-meta"><span class="card-src">' + esc(post.account) + '</span><span>' + gender + '</span></div>' +
+      likeButtonHTML(like) +
+    '</div></article>';
+}
+function renderRealRails(posts){
+  const byCity = {};
+  (posts || []).forEach(p => { (byCity[p.city] = byCity[p.city] || []).push(p); });
+  document.querySelectorAll("[data-rail]").forEach(rail => {
+    const list = byCity[rail.getAttribute("data-rail")] || [];
+    /* Real posts only: a city with no verified posts gets an empty rail
+       (no placeholder cards) — the section's empty note explains it. */
+    rail.innerHTML = list.map(embedCardHTML).join("");
+  });
+  afterRailsRender();
+}
+function afterRailsRender(){
   bindLikes(document);
+  applyGenderFilter(currentGender);
+  syncLikeCounts();
+}
+function loadRealEmbeds(){
+  fetch("assets/embeds-live.json", { headers:{ "Accept":"application/json" } })
+    .then(r => { if(!r.ok) throw new Error("embeds fetch failed"); return r.json(); })
+    .then(posts => { if(Array.isArray(posts) && posts.length) renderRealRails(posts); })
+    .catch(e => { /* fetch failed — placeholder rails stay */ });
+}
+function syncLikeCounts(){
+  const ids = [];
+  document.querySelectorAll("[data-like]").forEach(b => ids.push(b.getAttribute("data-like")));
+  if(!ids.length) return;
+  LikeStore.sync(ids).then(() => {
+    document.querySelectorAll("[data-like]").forEach(btn => {
+      const base = parseInt(btn.getAttribute("data-base"), 10) || 0;
+      btn.querySelector(".like-count").textContent = LikeStore.count(btn.getAttribute("data-like"), base);
+    });
+  });
 }
 
 /* ---------- gender toggle ---------- */
+let currentGender = "All";
+function applyGenderFilter(g){
+  currentGender = g;
+  document.querySelectorAll("[data-gender-card-scope] .card, .rail .card").forEach(card => {
+    card.style.display = (g === "All" || card.getAttribute("data-gender") === g) ? "" : "none";
+  });
+  updateEmptyNotes();
+}
+function updateEmptyNotes(){
+  document.querySelectorAll("[data-city-section]").forEach(sec => {
+    const visible = sec.querySelectorAll('.card:not([style*="none"])').length;
+    const note = sec.querySelector(".empty-note");
+    if(note) note.classList.toggle("show", visible === 0);
+  });
+}
 function initGenderToggle(){
   const bar = document.querySelector(".gender-toggle");
   if(!bar) return;
@@ -104,15 +177,7 @@ function initGenderToggle(){
     btn.addEventListener("click", () => {
       bar.querySelectorAll("button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const g = btn.getAttribute("data-gender");
-      document.querySelectorAll("[data-gender-card-scope] .card, .rail .card").forEach(card => {
-        card.style.display = (g === "All" || card.getAttribute("data-gender") === g) ? "" : "none";
-      });
-      document.querySelectorAll("[data-city-section]").forEach(sec => {
-        const visible = sec.querySelectorAll('.card:not([style*="none"])').length;
-        const note = sec.querySelector(".empty-note");
-        if(note) note.classList.toggle("show", visible === 0);
-      });
+      applyGenderFilter(btn.getAttribute("data-gender"));
     });
   });
 }
@@ -165,18 +230,9 @@ function applyHeroMode(config){
 
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  renderRails();
+  renderPlaceholderRails(); /* instant paint; replaced by real embeds when loaded */
   renderCount();
   initGenderToggle();
   if(window.WT_SITE_CONFIG) applyHeroMode(window.WT_SITE_CONFIG);
-  const ids = [];
-  document.querySelectorAll("[data-like]").forEach(b => ids.push(b.getAttribute("data-like")));
-  if(ids.length){
-    LikeStore.sync(ids).then(() => {
-      document.querySelectorAll("[data-like]").forEach(btn => {
-        const base = parseInt(btn.getAttribute("data-base"), 10) || 0;
-        btn.querySelector(".like-count").textContent = LikeStore.count(btn.getAttribute("data-like"), base);
-      });
-    });
-  }
+  loadRealEmbeds();
 });
