@@ -66,12 +66,12 @@ const WT_FLOW = "Flow — Paris → New York → London · Seoul → Tokyo";
 
 /* AI TREND cards */
 const WT_AI = [
-  { gender:"Women", img:"assets/ai-women.webp", title:"Oversized blazer × wide trousers",
-    copy:"The week's top women's combo.", likes:203,
-    chips:["Oversized blazer · 92 looks","Wide-leg trousers · 141 looks","Chunky sneakers · 118 looks"] },
-  { gender:"Men", img:"assets/ai-men.webp", title:"Long coat × turtleneck",
-    copy:"The week's top men's combo.", likes:176,
-    chips:["Long coats · 154 looks","Turtlenecks · 78 looks","Wide-leg trousers · 141 looks"] },
+  { gender:"Women", img:"assets/ai-women.webp", title:"Long coat × wide-leg trousers",
+    copy:"Camel long coat, wide-leg trousers and loafers — the week's top women's combo.", likes:203,
+    chips:["Long coats · 154 looks","Camel · 74 looks","Wide-leg trousers · 141 looks"] },
+  { gender:"Men", img:"assets/ai-men.webp", title:"Leather jacket × wide-leg trousers",
+    copy:"Black leather jacket and wide-leg trousers — the week's top men's combo.", likes:176,
+    chips:["Leather jackets · 104 looks","Wide-leg trousers · 141 looks","Sneakers · 118 looks"] },
 ];
 
 /* Best look (Sunday hero) — the week's most-liked SNAP look, sample. */
