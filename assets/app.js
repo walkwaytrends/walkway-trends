@@ -174,6 +174,65 @@ function afterRailsRender(){
   applyGenderFilter(currentGender);
   syncLikeCounts();
   observeEmbeds(document);
+  initRailGuides();
+}
+
+/* ---------- rail scroll guides (Swipe hint + progress bar) ----------
+   Format adopted from the mockup (owner decision): directly under
+   each photo rail, at the bottom-left, a small grey "Swipe →" hint,
+   and directly beneath it a thin progress bar. The bar's fill is the
+   visible fraction of the rail and slides as the rail scrolls, ending
+   flush right at the end of the rail. When a rail does not overflow
+   (nothing to swipe), hint and bar are hidden. */
+function updateRailGuide(rail){
+  const g = rail._wtGuide;
+  if(!g) return;
+  const max = rail.scrollWidth - rail.clientWidth;
+  if(max <= 0 || !rail.children.length){
+    g.wrap.style.display = "none";
+    return;
+  }
+  g.wrap.style.display = "";
+  const ratio = rail.clientWidth / rail.scrollWidth;
+  const progress = Math.min(1, Math.max(0, rail.scrollLeft / max));
+  g.fill.style.width = (ratio * 100) + "%";
+  g.fill.style.transform = "translateX(" + (progress * (1 - ratio) / ratio * 100) + "%)";
+}
+function updateAllRailGuides(){
+  document.querySelectorAll(".rail").forEach(updateRailGuide);
+}
+let railGuideGlobalsBound = false;
+function initRailGuides(){
+  document.querySelectorAll(".rail").forEach(rail => {
+    if(rail._wtGuide){ updateRailGuide(rail); return; }
+    const wrap = document.createElement("div");
+    wrap.className = "rail-guide";
+    wrap.setAttribute("aria-hidden", "true");
+    const hint = document.createElement("div");
+    hint.className = "rail-hint";
+    hint.innerHTML = 'Swipe <span class="rail-hint-arrow">→</span>';
+    const bar = document.createElement("div");
+    bar.className = "rail-progress";
+    const fill = document.createElement("i");
+    fill.className = "rail-progress-fill";
+    bar.appendChild(fill);
+    wrap.appendChild(hint);
+    wrap.appendChild(bar);
+    rail.parentNode.insertBefore(wrap, rail.nextSibling);
+    rail._wtGuide = { wrap: wrap, fill: fill };
+    let ticking = false;
+    rail.addEventListener("scroll", () => {
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; updateRailGuide(rail); });
+    }, { passive: true });
+    updateRailGuide(rail);
+  });
+  if(!railGuideGlobalsBound){
+    railGuideGlobalsBound = true;
+    window.addEventListener("resize", updateAllRailGuides);
+    window.addEventListener("load", updateAllRailGuides);
+  }
 }
 function loadRealEmbeds(){
   fetch("assets/embeds-live.json", { headers:{ "Accept":"application/json" } })
@@ -190,6 +249,7 @@ function applyGenderFilter(g){
     card.style.display = (g === "All" || card.getAttribute("data-gender") === g) ? "" : "none";
   });
   updateEmptyNotes();
+  updateAllRailGuides();
 }
 function updateEmptyNotes(){
   document.querySelectorAll("[data-city-section]").forEach(sec => {
