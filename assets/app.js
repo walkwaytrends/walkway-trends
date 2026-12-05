@@ -1,7 +1,7 @@
 /* Walkway Trends — front-end behaviour
    - Renders look rails from assets/embeds-live.json as official
-     Instagram /embed/ iframes (no clipping), ordered Men, Women,
-     Men, Women… within each city
+     Instagram /embed/ iframes, mounted lazily as cards approach the
+     viewport, ordered Men, Women, Men, Women… within each city
    - Gender toggle filtering
    - This Week's Count: tabbed panels (All Cities + per city) rendered
      from the real counted data in data.js
