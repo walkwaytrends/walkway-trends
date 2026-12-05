@@ -78,14 +78,14 @@ section.block{padding:30px 0 6px}
    thin progress bar directly beneath it (format adopted from the
    mockup). The native scrollbar is hidden above so the two never
    double up. Fill width = visible fraction; it slides with scroll.
-   The guide row's right end carries ‹ › buttons for mouse users
+   The guide row's centre carries ‹ › buttons for mouse users
    (owner decision): white pills with a hairline border that invert
    to black on hover, dimmed when the rail is at that end. They sit
    below the rail, outside the Instagram iframes, so clicks reach
    them. The whole guide (hint, buttons, bar) is hidden when the
    rail does not overflow. */
 .rail-guide{margin:0 2px 8px}
-.rail-guide-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.rail-guide-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:0 0 6px}
 .rail-hint{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--grey)}
 .rail-hint-arrow{font-size:14px;line-height:1}
 .rail-nav{display:flex;gap:6px;flex:0 0 auto}
