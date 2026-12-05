@@ -313,6 +313,19 @@ function applyHeroMode(config){
   }
 }
 
+/* ---------- schedule strip: highlight today (JST) ----------
+   The Week on Walkway grid: the cell matching today's weekday in
+   Japan time gets the .today class (black background, white text —
+   see .sched-cell.today in style.css). Cells carry data-dow="Mon"… */
+function applyScheduleToday(){
+  const cells = document.querySelectorAll(".sched-cell[data-dow]");
+  if(!cells.length) return;
+  const today = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
+  cells.forEach(cell => {
+    cell.classList.toggle("today", cell.getAttribute("data-dow") === today);
+  });
+}
+
 /* ---------- AI TREND images (Base64 text edition) ----------
    assets/ai-images.js carries the weekly AI images as Base64 text
    (window.WT_AI_IMAGES) so the site can be deployed with text-only
@@ -340,6 +353,7 @@ function applyAiImages(){
 
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
+  applyScheduleToday();
   applyAiImages();
   renderCount();
   bindLikes(document);
