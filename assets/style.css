@@ -7,7 +7,7 @@
   --sans:"Archivo",-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -96,7 +96,7 @@ section.block{padding:30px 0 6px}
    no clipping, no cropping, no transform of the embed itself. */
 .card-media.embed-media{background:#f2f2f0}
 .embed-slot{position:absolute;inset:0}
-.embed-slot iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.embed-slot iframe{width:100%;max-width:100%;height:100%;border:0;display:block;background:#fff}
 .card-area{font-weight:800}
 a.card-src{text-decoration:none}
 a.card-src:hover{text-decoration:underline}
@@ -124,12 +124,12 @@ a.card-src:hover{text-decoration:underline}
 .n-line{font-size:12px;color:var(--grey);font-weight:600;margin-top:6px;letter-spacing:.02em}
 .cat-grid{display:grid;gap:16px;margin-top:18px}
 @media(min-width:760px){.cat-grid{grid-template-columns:1fr 1fr}}
-.cat{border:1px solid var(--line);border-radius:14px;padding:16px}
+.cat{border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .cat h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 .cat .cat-note{font-size:12px;color:var(--grey);margin-bottom:10px}
 .count-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}
 .count-row:first-of-type{border-top:0}
-.count-row .r-name{font-weight:700;font-size:15px}
+.count-row .r-name{font-weight:700;font-size:15px;min-width:0}
 .count-row .r-num{font-family:var(--serif);font-size:22px;font-weight:800;text-align:right;line-height:1.1}
 .count-row .r-meta{font-size:12px;color:var(--grey)}
 .count-row .r-pct{font-size:12px;color:var(--grey);text-align:right}
@@ -151,11 +151,15 @@ a.card-src:hover{text-decoration:underline}
 .pal-shade{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--grey);font-weight:600}
 .pal-shade i{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.18);display:block}
 .shared-note{font-weight:600;color:var(--grey);white-space:nowrap}
+/* On narrow screens the nowrap stat note is wider than the card's
+   min-content and pushes the whole page sideways — let it wrap. */
+@media(max-width:640px){.shared-note{white-space:normal;text-align:right}}
 
 /* ---------- rising / compare ---------- */
 .rising-list{display:grid;gap:10px;margin-top:14px}
 @media(min-width:760px){.rising-list{grid-template-columns:1fr 1fr}}
-.rising-item{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.rising-item{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;min-width:0}
+.rising-item>*{min-width:0}
 .rising-item b{font-size:15px}
 .rising-item .delta{font-weight:800;color:#0a6b32;white-space:nowrap}
 table.compare{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
@@ -166,7 +170,7 @@ table.compare th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;co
 /* ---------- schedule strip ---------- */
 .schedule{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
 @media(max-width:700px){.schedule{grid-template-columns:repeat(4,1fr)}}
-.sched-cell{border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center}
+.sched-cell{border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;min-width:0}
 .sched-cell .dow{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 .sched-cell .city{font-weight:800;font-size:13px;margin-top:3px}
 .sched-cell.today{background:#000;color:#fff}
