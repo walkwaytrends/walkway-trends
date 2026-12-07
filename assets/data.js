@@ -15,7 +15,7 @@ const WT_CITIES = [
     areas:["Le Marais","Saint-Germain","Canal Saint-Martin","Oberkampf","Palais Royal"] },
   { id:"london",  name:"London",   day:"Tuesday",  n:81, accounts:["@uniformdisplay","@the___gloss"],
     areas:["Shoreditch","Soho","Camden","Notting Hill","Dalston"] },
-  { id:"newyork", name:"New York", day:"Monday",   n:52, accounts:["@watchingnewyork","@ootd"],
+  { id:"newyork", name:"New York", day:"Monday",   n:177, accounts:["@watchingnewyork","@ootd"],
     areas:["SoHo","Bushwick","Williamsburg","Lower East Side","Chelsea"] },
   { id:"seoul",   name:"Seoul",    day:"Wednesday", n:80, accounts:["@jaggadatv","@howmuch_official"],
     areas:["Seongsu","Hannam","Hongdae","Apgujeong","Mangwon"] },
@@ -86,9 +86,11 @@ const WT_COUNT_PANELS = {
       ]),
       wtCat("details", [
         { name:"Sunglasses", count:70, pct:19.2 },
-        { name:"Cap / Hat / Beret", count:58, pct:15.9 },
         { name:"Scarf", count:25, pct:6.9 },
+        { name:"Hat — type not recorded", count:25, pct:6.9, note:"Week-1 records kept these as cap / hat without a type split" },
+        { name:"Baseball cap", count:22, pct:6 },
         { name:"Gloves", count:19, pct:5.2 },
+        { name:"Beanie", count:11, pct:3 },
       ]),
     ]}],
     foot:"All Cities totals add up the counts in the five city views; each % is the share of all 364 looks. Colours were counted by family this week and are shown with dictionary swatches — shade-level recording (Navy, Cobalt, Indigo, Denim Blue…) starts next week."
@@ -133,7 +135,8 @@ const WT_COUNT_PANELS = {
       ]),
       wtCat("details", [
         { name:"Sunglasses", count:10, pct:15 },
-        { name:"Cap / Hat", count:9, pct:14 },
+        { name:"Hat — type not recorded", count:5, pct:8 },
+        { name:"Baseball cap", count:4, pct:6 },
         { name:"Layering", count:3, pct:5 },
         { name:"Scarf (draped)", count:2, pct:3 },
       ]),
@@ -256,60 +259,103 @@ const WT_COUNT_PANELS = {
       ]),
       wtCat("details", [
         { name:"Sunglasses / Glasses", count:20, pct:30 },
-        { name:"Cap / Hat", count:15, pct:22 },
+        { name:"Baseball cap", count:12, pct:18 },
         { name:"Scarf", count:5, pct:7 },
         { name:"Necktie", count:4, pct:6 },
+        { name:"Beanie", count:3, pct:4 },
       ]),
     ]}],
     foot:"Shares are % of the 67 tallied looks (of the 81 counted)."
   },
 
   newyork: {
-    heroNum:"18",
-    heroLabel:"Leather & denim — New York's twin top materials, 32% each; long & fur coats lead women's layers",
-    nLine:"n = 52 · Women 28 · Men 24",
-    intro:"New York is the only city where Black and Blue tie at the top (36% each) — denim culture, counted. Leather and denim tie as top materials (32% each). Women lead with long coats and fur (60% of the women's batch) and boots (60%); the blazer with a necktie (12%) is the street-tailoring signal.",
-    groups:[{ label:"", base:"", cats:[
-      wtCat("items", [
-        { name:"Jeans", count:16, pct:29 },
-        { name:"Boots", count:13, pct:23, note:"Women's batch: 60%" },
-        { name:"Blazer", count:4, pct:7, note:"Worn with neckties — 12% of looks" },
-      ], "Bags aren't ranked as an item: carried in 46% of looks (26), but bag types weren't recorded this week, so the carry rate is a contrast only."),
-      wtCat("colour", [
-        { name:"Black", count:20, pct:36, note:"Tied with Blue — the only tied city", sw:"#0B0B0C" },
-        { name:"Blue / Navy", count:20, pct:36, note:"Primary count mixes Navy / Light Blue / Denim Blue shades", shades:WT_PAL.blueGroup },
-        { name:"Brown", count:18, pct:32, shades:WT_PAL.brownGroup },
-        { name:"White", count:11, pct:20, sw:"#FFFFFF" },
-        { name:"Beige / Cream", count:9, pct:16, shades:WT_PAL.beigeGroup },
-      ]),
-      wtCat("silhouette", [
-        { name:"Wide / Baggy", count:26, pct:46 },
-        { name:"Long", count:13, pct:23 },
-        { name:"Cropped / Short", count:10, pct:18 },
-        { name:"Oversized coat", count:5, pct:9 },
-      ]),
-      wtCat("material", [
-        { name:"Denim", count:18, pct:32, note:"Tied with Leather" },
-        { name:"Leather", count:18, pct:32, note:"Jackets, boots & bags together" },
-        { name:"Fur / Faux fur", count:6, pct:11, note:"Women's batch: 40%" },
-        { name:"Suede", count:2, pct:4 },
-      ]),
-      wtCat("pattern", [
-        { name:"Plain", count:33, pct:59 },
-        { name:"Check / Plaid", count:6, pct:11 },
-        { name:"Stripe", count:3, pct:5 },
-        { name:"Patchwork", count:3, pct:5, note:"Women's batch: 30% — a small-base signal" },
-      ]),
-      wtCat("details", [
-        { name:"Sunglasses", count:17, pct:30 },
-        { name:"Cap / Hat", count:12, pct:21 },
-        { name:"Necktie", count:7, pct:12, note:"The five-city high for ties" },
-        { name:"Colour socks", count:3, pct:5 },
-      ]),
-    ]}],
-    foot:"Shares are % of the 56 tallied looks."
+    heroNum:"177",
+    heroLabel:"Looks counted in full — long coats × wide bottoms lead New York, on a denim lead for women",
+    nLine:"n = 177 · Women 114 · Men 62 · plus 1 look with gender not recorded",
+    intro:"Long coat families lead the outer layer for both genders — women 34%, men 29% — over wide bottoms. Women run on denim: jeans are the No. 1 item at 38%. Men run on trousers (63%), with baseball caps as the signature detail. Black is the No. 1 outer colour for both genders, and sunglasses sit at 32% of looks combined.",
+    groups:[
+      { label:"Women", base:"n = 114 looks", cats:[
+        wtCat("items", [
+          { name:"Jeans", count:43, pct:37.7, note:"The No. 1 item — wide fits lead (32)" },
+          { name:"Trousers", count:36, pct:31.6, note:"Wide-leg trousers 29 of 36" },
+          { name:"Long coats", count:33, pct:28.9, note:"The No. 1 outer layer — with trench coats, the long-coat family reaches 39 (34.2%)" },
+          { name:"Leather jackets", count:14, pct:12.3 },
+          { name:"Fur items", count:13, pct:11.4, note:"Fur coats 8 + cropped fur jackets 5" },
+          { name:"Skirts", count:11, pct:9.6 },
+        ]),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — one main colour per garment area, share of looks", rows:[
+          { name:"Outer — Black", count:38, pct:33.3, sw:"#0B0B0C", note:"The No. 1 outer colour" },
+          { name:"Outer — Brown", count:14, pct:12.3, sw:"#6F4E37" },
+          { name:"Outer — Cream", count:9, pct:7.9, sw:"#F5EEDD" },
+          { name:"Bottoms — Black", count:36, pct:31.6, sw:"#0B0B0C" },
+          { name:"Bottoms — Denim Blue", count:18, pct:15.8, sw:"#4A6FA5" },
+          { name:"Bottoms — Sky Blue", count:17, pct:14.9, sw:"#87CEEB" }
+        ], foot:"" },
+        wtCat("silhouette", [
+          { name:"Wide bottoms", count:66, pct:57.9 },
+          { name:"Straight bottoms", count:14, pct:12.3 },
+        ]),
+        wtCat("material", [
+          { name:"Leather-type", count:22, pct:19.3, note:"Outer material — the No. 1 among recorded looks" },
+          { name:"Fur", count:18, pct:15.8 },
+          { name:"Wool", count:6, pct:5.3 },
+        ], "Outer material, counted by appearance. Not recorded for 49 looks (43.0%) — the ranking is among recorded looks."),
+        wtCat("pattern", [
+          { name:"Plain", count:86, pct:75.4 },
+          { name:"Check", count:9, pct:7.9, note:"Looks including a check pattern" },
+        ]),
+        wtCat("details", [
+          { name:"Shoulder bags", count:58, pct:50.9, note:"61% of the 95 bag-carrying looks" },
+          { name:"Bags carried", count:95, pct:83.3 },
+          { name:"Sunglasses", count:35, pct:30.7 },
+          { name:"Boots", count:32, pct:28.1 },
+          { name:"Loafers", count:18, pct:15.8 },
+          { name:"Glasses", count:8, pct:7 },
+          { name:"Hats", count:15, pct:13.2, note:"Baseball caps 6 · beanies 4 · berets 3" },
+        ]),
+      ]},
+      { label:"Men", base:"n = 62 looks", cats:[
+        wtCat("items", [
+          { name:"Trousers", count:39, pct:62.9, note:"The No. 1 item group — wide 18 · straight 13" },
+          { name:"Jeans", count:18, pct:29, note:"Wide fits 11 of 18" },
+          { name:"Long coats", count:15, pct:24.2, note:"With trench coats, the long-coat family reaches 18 (29.0%)" },
+          { name:"Military jackets", count:9, pct:14.5, note:"Bomber types 6 of 9" },
+          { name:"Leather jackets", count:4, pct:6.5 },
+          { name:"Blazers", count:3, pct:4.8 },
+        ]),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — one main colour per garment area, share of looks", rows:[
+          { name:"Outer — Black", count:15, pct:24.2, sw:"#0B0B0C", note:"The No. 1 outer colour" },
+          { name:"Outer — Brown", count:8, pct:12.9, sw:"#6F4E37" },
+          { name:"Outer — Beige", count:5, pct:8.1, sw:"#E3D5C0" },
+          { name:"Bottoms — Black", count:23, pct:37.1, sw:"#0B0B0C" },
+          { name:"Bottoms — Denim Blue", count:9, pct:14.5, sw:"#4A6FA5" },
+          { name:"Bottoms — Indigo", count:6, pct:9.7, sw:"#2C3E70" }
+        ], foot:"" },
+        wtCat("silhouette", [
+          { name:"Wide bottoms", count:29, pct:46.8 },
+          { name:"Straight bottoms", count:20, pct:32.3 },
+        ]),
+        wtCat("material", [
+          { name:"Leather-type", count:11, pct:17.7, note:"Outer material — the No. 1 among recorded looks" },
+          { name:"Wool", count:7, pct:11.3 },
+          { name:"Tweed", count:3, pct:4.8 },
+        ], "Outer material, counted by appearance. Not recorded for 26 looks (41.9%) — the ranking is among recorded looks."),
+        wtCat("pattern", [
+          { name:"Plain", count:41, pct:66.1 },
+          { name:"Patterned", count:21, pct:33.9, note:"Stripe 7 · check 6 · herringbone 3 included" },
+        ]),
+        wtCat("details", [
+          { name:"Baseball caps", count:18, pct:29, note:"The signature detail" },
+          { name:"Hats worn", count:29, pct:46.8 },
+          { name:"Sunglasses", count:21, pct:33.9 },
+          { name:"Bags carried", count:28, pct:45.2, note:"Totes 9 · shoulder 7 · crossbody 4" },
+          { name:"Boots", count:12, pct:19.4 },
+          { name:"Glasses", count:3, pct:4.8 },
+        ]),
+      ]},
+    ],
+    foot:"New York — week of Dec 6 – 12, 2026, recounted in full from all 177 looks in the source posts (the other cities show their Nov 28 – Dec 5 count until their own day). Colours are counted as one main colour per garment area (outer / bottoms), so colour rows are shares of looks. Material is counted by look, by appearance. Week-on-week figures are reference values only, because last week's base was defined differently: sunglasses 31.8% combined (+1.8pt on last week) and wide bottoms 54.0% combined (+8.0pt)."
   },
-
   seoul: {
     heroNum:"40",
     heroLabel:"Wide / baggy bottoms — Seoul's No. 1 silhouette, under puffers & fleece — not long coats",
@@ -351,8 +397,9 @@ const WT_COUNT_PANELS = {
       wtCat("details", [
         { name:"Bag", count:14, pct:18, note:"The lowest carry rate of the five cities" },
         { name:"Beanie", count:8, pct:10 },
-        { name:"Cap / Hat", count:8, pct:10 },
+        { name:"Baseball cap", count:6, pct:7.5 },
         { name:"Sunglasses", count:6, pct:8 },
+        { name:"Hat — type not recorded", count:2, pct:2.5 },
       ]),
     ]}],
     foot:""
@@ -363,6 +410,34 @@ const WT_COUNT_TABS = [
   ["all","All Cities"], ["tokyo","Tokyo"], ["paris","Paris"],
   ["london","London"], ["newyork","New York"], ["seoul","Seoul"],
 ];
+
+/* ---------- Hero rotation ----------
+   Weekday heroes carry that day's city face; Saturday carries the
+   five-city roundup; Sunday is governed by the Best Look hero mode.
+   A city's entry is added on its own update day, from its final
+   counted data. "roundup" mirrors the static hero in index.html. */
+const WT_HEROES = {
+  newyork: {
+    kicker:"Monday · New York · Dec 6 – 12, 2026",
+    title:"Long coats and wide jeans take New York.",
+    lede:"177 street looks counted in New York this week. Long coat families lead the outer layer for women (34%) and men (29%) alike, worn over wide legs — and sunglasses sit at 31.8% of looks combined.",
+    stats:[["177","Looks counted (n)"],["20","Looks shown"],["34%","Jeans — women & men combined (61 of 177)"]],
+    imgKey:"ny-women",
+    imgAlt:"AI-generated trend look: a woman in a black wool-look long coat and wide jeans with a black shoulder bag and sunglasses crossing a New York street",
+    capTitle:"Black wool-look long coat × wide jeans × shoulder bag × sunglasses",
+    capNote:"Built from New York's counted elements this week."
+  },
+  roundup: {
+    kicker:"This Week · Nov 28 – Dec 5, 2026",
+    title:"Wide, baggy bottoms — the one silhouette in all five cities.",
+    lede:"364 street looks counted this week across five cities. Long coats lead in four of them — Seoul goes technical instead.",
+    stats:[["364","Looks counted (n)"],["100","Looks shown"],["145","Wide & baggy bottoms"]],
+    imgKey:"women",
+    imgAlt:"AI-generated trend look: a woman in a black long coat and wide-leg trousers with a shoulder bag crossing a street",
+    capTitle:"Black long coat × wide-leg trousers × shoulder bag",
+    capNote:"Built from the elements counted this week."
+  },
+};
 
 /* Shared across the five cities — this week's cross-city findings.
    No week-on-week change: there is no previous counted week yet. */

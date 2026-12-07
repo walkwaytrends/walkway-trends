@@ -105,9 +105,21 @@ function igShortcode(url){
   const m = String(url || "").match(/instagram\.com\/(?:p|reel)\/([A-Za-z0-9_-]+)/);
   return m ? m[1] : null;
 }
-/* Iframes are mounted lazily as cards approach the viewport, so a page
-   with 100 posts does not load 100 embeds at once. */
+/* Embeds load in stages as cards approach the viewport, so a page
+   with 100 posts never fires 100 iframe loads at once. A card that
+   enters the approach zone (rootMargin, vertical AND horizontal so
+   rail cards pre-load as they near the visible strip) joins a queue;
+   at most EMBED_MAX_ACTIVE iframes load concurrently, in the order
+   the cards approached. Until an iframe has actually loaded, its slot
+   shows a placeholder (source account + loading indicator) instead
+   of a blank white box — see .embed-ph in style.css. A timeout
+   releases the queue slot even if an iframe never fires load, so the
+   queue can never stall. */
 let embedObserver = null;
+const embedQueue = [];
+let embedActive = 0;
+const EMBED_MAX_ACTIVE = 3;
+const EMBED_LOAD_TIMEOUT = 20000;
 function mountEmbed(slot){
   if(slot.getAttribute("data-mounted")) return;
   slot.setAttribute("data-mounted", "1");
@@ -118,22 +130,54 @@ function mountEmbed(slot){
   f.setAttribute("allowtransparency", "true");
   f.setAttribute("frameborder", "0");
   f.setAttribute("scrolling", "no");
+  let settled = false;
+  const done = () => {
+    if(settled) return;
+    settled = true;
+    embedActive--;
+    pumpEmbedQueue();
+  };
+  f.addEventListener("load", () => {
+    slot.classList.add("is-loaded");
+    const ph = slot.querySelector(".embed-ph");
+    if(ph) ph.remove();
+    done();
+  });
+  setTimeout(done, EMBED_LOAD_TIMEOUT);
   slot.appendChild(f);
+}
+function pumpEmbedQueue(){
+  while(embedActive < EMBED_MAX_ACTIVE && embedQueue.length){
+    const slot = embedQueue.shift();
+    if(slot.getAttribute("data-mounted")) continue;
+    embedActive++;
+    mountEmbed(slot);
+  }
+}
+function queueEmbed(slot){
+  if(slot.getAttribute("data-mounted") || slot._wtQueued) return;
+  slot._wtQueued = true;
+  embedQueue.push(slot);
+  pumpEmbedQueue();
 }
 function observeEmbeds(root){
   const slots = (root || document).querySelectorAll(".embed-slot[data-src]:not([data-mounted])");
-  if(!("IntersectionObserver" in window)){ slots.forEach(mountEmbed); return; }
+  if(!("IntersectionObserver" in window)){ slots.forEach(queueEmbed); return; }
   if(!embedObserver){
     embedObserver = new IntersectionObserver(entries => {
       entries.forEach(e => {
-        if(e.isIntersecting){ mountEmbed(e.target); embedObserver.unobserve(e.target); }
+        if(e.isIntersecting){ queueEmbed(e.target); embedObserver.unobserve(e.target); }
       });
-    }, { rootMargin: "600px 0px" });
+    }, { rootMargin: "500px 700px" });
   }
   slots.forEach(s => embedObserver.observe(s));
 }
-function embedSlotHTML(code){
-  return '<div class="embed-slot" data-src="https://www.instagram.com/p/' + code + '/embed/"></div>';
+function embedSlotHTML(code, account){
+  const ph = '<div class="embed-ph" aria-hidden="true">' +
+    (account ? '<span class="embed-ph-name">' + esc(account) + '</span>' : '') +
+    '<span class="embed-ph-msg">Loading Instagram post</span>' +
+    '<span class="embed-ph-bar"><i></i></span></div>';
+  return '<div class="embed-slot" data-src="https://www.instagram.com/p/' + code + '/embed/">' + ph + '</div>';
 }
 function embedCardHTML(post){
   const code = igShortcode(post.url);
@@ -142,8 +186,8 @@ function embedCardHTML(post){
   const like = { id: "ig-" + code, likes: 0 };
   return '<article class="card card-embed" data-gender="' + gender + '">' +
     '<div class="card-media embed-media"><span class="badge badge-snap">Snap</span>' +
-      embedSlotHTML(code) + '</div>' +
-    '<div class="card-body"><p class="card-items"><span class="card-area">' + esc(post.area) + '</span> · ' + esc(post.outfit) + '</p>' +
+      embedSlotHTML(code, post.account) + '</div>' +
+    '<div class="card-body"><p class="card-items"><span class="card-area">' + esc(post.area) + '</span>' + (post.outfit ? ' · ' + esc(post.outfit) : '') + '</p>' +
       '<div class="card-meta"><a class="card-src" href="' + esc(post.url) + '" target="_blank" rel="noopener">' + esc(post.account) + '</a><span>' + gender + '</span></div>' +
       likeButtonHTML(like) +
     '</div></article>';
@@ -322,8 +366,8 @@ function initGenderToggle(){
 }
 
 /* ---------- This Week's Count (tabbed panels, real data) ---------- */
-function fmtPct(p){
-  return (p % 1 === 0 ? String(p) : p.toFixed(1)) + "% of looks";
+function fmtPct(p, unit){
+  return (p % 1 === 0 ? String(p) : p.toFixed(1)) + "% " + (unit || "of looks");
 }
 function countRowHTML(row){
   let name = esc(row.name);
@@ -334,7 +378,7 @@ function countRowHTML(row){
   let h = '<div class="count-row"><span class="r-name">' + name + '</span>' +
     '<span class="r-num">' + row.count + '</span>' +
     '<span class="r-meta">' + esc(row.note || "") + '</span>' +
-    '<span class="r-pct">' + (row.pct == null ? "" : fmtPct(row.pct)) + '</span>';
+    '<span class="r-pct">' + (row.pct == null ? "" : fmtPct(row.pct, row.mp ? "of mentions" : null)) + '</span>';
   if(row.pct != null) h += '<span class="bar"><i style="width:' + row.pct + '%"></i></span>';
   if(row.shades){
     h += '<span class="pal-strip">' + row.shades.map(s =>
@@ -362,9 +406,17 @@ function panelHTML(id){
   if(p.foot) h += '<p class="count-foot">' + esc(p.foot) + '</p>';
   return h;
 }
+/* Count default tab: "today" resolves to the day's city in Japan
+   time (Mon New York · Tue London · Wed Seoul · Thu Paris · Fri
+   Tokyo); weekends resolve to All Cities. */
+function wtTodayPanel(){
+  const dow = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
+  return { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" }[dow] || "all";
+}
 function renderCount(){
   document.querySelectorAll("[data-count-block]").forEach(block => {
-    const def = block.getAttribute("data-default") || "all";
+    let def = block.getAttribute("data-default") || "all";
+    if(def === "today") def = wtTodayPanel();
     block.innerHTML =
       '<div class="city-tabs count-tabs" role="tablist" aria-label="Count by city">' +
       WT_COUNT_TABS.map(t =>
@@ -394,6 +446,45 @@ function renderCount(){
       '<div class="rising-item"><b>' + esc(r[0]) + '</b><span class="shared-note">' + esc(r[1]) + '</span></div>'
     ).join("");
   });
+}
+
+/* ---------- hero rotation (the day's face) ----------
+   Weekdays show that day's city hero from WT_HEROES (data.js);
+   Saturday shows the five-city roundup entry. Sunday is left to
+   the Best Look hero mode below. A city without an entry yet
+   keeps the static (roundup) hero until its own update day. */
+function applyHeroRotation(){
+  const heroes = window.WT_HEROES;
+  if(!heroes) return;
+  const dow = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
+  if(dow === "Sun") return;
+  const key = dow === "Sat" ? "roundup" :
+    ({ Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" })[dow];
+  const h = key && heroes[key];
+  if(!h) return;
+  const hero = document.querySelector("[data-hero]");
+  if(!hero) return;
+  hero.setAttribute("data-hero-mode", "ai");
+  const kicker = hero.querySelector("[data-hero-kicker]");
+  const title = hero.querySelector("[data-hero-title]");
+  const lede = hero.querySelector("[data-hero-lede]");
+  if(kicker) kicker.textContent = h.kicker;
+  if(title) title.textContent = h.title;
+  if(lede) lede.textContent = h.lede;
+  hero.querySelectorAll(".hero-stats > div").forEach((cell, i) => {
+    if(!h.stats[i]) return;
+    const num = cell.querySelector(".num");
+    const lab = cell.querySelector(".lab");
+    if(num) num.textContent = h.stats[i][0];
+    if(lab) lab.textContent = h.stats[i][1];
+  });
+  const media = hero.querySelector("[data-hero-media]");
+  if(media){
+    const img = media.querySelector("img[data-ai-img]");
+    if(img){ img.setAttribute("data-ai-img", h.imgKey); img.setAttribute("alt", h.imgAlt); }
+    const cap = media.querySelector(".hero-cap");
+    if(cap) cap.innerHTML = "<b>" + esc(h.capTitle) + "</b>" + esc(h.capNote);
+  }
 }
 
 /* ---------- hero mode (Sunday best look) ----------
@@ -437,12 +528,16 @@ function applyScheduleToday(){
   });
 }
 
-/* ---------- AI TREND images (Base64 text edition) ----------
-   assets/ai-images.js carries the weekly AI images as Base64 text
-   (window.WT_AI_IMAGES) so the site can be deployed with text-only
-   pushes. Decode the strings back into the exact original WebP bytes
-   (no recompression, no resizing) and use Blob object URLs as the
-   <img> sources. */
+/* ---------- AI TREND images (Base64 text edition, split files) ----------
+   The weekly AI images are stored as Base64 text so the site can be
+   deployed with text-only pushes. Each image lives in its own file,
+   assets/ai-img-<key>.js (window.WT_AI_IMAGES["<key>"]), instead of
+   one all-in-one bundle: a page fetches only the files for the
+   images it actually contains, and only when an image approaches
+   the viewport, so the week-1 pair shared by every city page is
+   downloaded once and then served from cache. The strings decode
+   back into the exact original WebP bytes (no recompression, no
+   resizing) and are used as Blob object URLs for the <img> sources. */
 const aiImageURLs = {};
 function aiImageURL(key){
   if(aiImageURLs[key]) return aiImageURLs[key];
@@ -455,17 +550,51 @@ function aiImageURL(key){
   aiImageURLs[key] = url;
   return url;
 }
-function applyAiImages(){
-  document.querySelectorAll("img[data-ai-img]").forEach(img => {
-    const url = aiImageURL(img.getAttribute("data-ai-img"));
+const aiDataPromises = {};
+function loadAiImageData(key){
+  if(window.WT_AI_IMAGES && window.WT_AI_IMAGES[key]) return Promise.resolve(true);
+  if(aiDataPromises[key]) return aiDataPromises[key];
+  aiDataPromises[key] = new Promise(resolve => {
+    const s = document.createElement("script");
+    s.src = "assets/ai-img-" + key + ".js";
+    s.async = true;
+    s.onload = () => resolve(!!(window.WT_AI_IMAGES && window.WT_AI_IMAGES[key]));
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+  return aiDataPromises[key];
+}
+let aiObserver = null;
+function setAiImage(img){
+  if(img._wtAiSet) return;
+  img._wtAiSet = true;
+  const key = img.getAttribute("data-ai-img");
+  if(!key) return;
+  loadAiImageData(key).then(ok => {
+    if(!ok) return;
+    const url = aiImageURL(key);
     if(url) img.src = url;
   });
+}
+function applyAiImages(){
+  const imgs = document.querySelectorAll("img[data-ai-img]");
+  if(!("IntersectionObserver" in window)){ imgs.forEach(setAiImage); return; }
+  if(!aiObserver){
+    aiObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ setAiImage(e.target); aiObserver.unobserve(e.target); }
+      });
+    }, { rootMargin: "400px 0px" });
+  }
+  imgs.forEach(img => aiObserver.observe(img));
 }
 
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   applyScheduleToday();
+  applyHeroRotation();
   applyAiImages();
+  initRailGuides();
   renderCount();
   bindLikes(document);
   syncLikeCounts();
