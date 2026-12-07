@@ -454,7 +454,7 @@ function renderCount(){
    the Best Look hero mode below. A city without an entry yet
    keeps the static (roundup) hero until its own update day. */
 function applyHeroRotation(){
-  const heroes = window.WT_HEROES;
+  const heroes = WT_HEROES;
   if(!heroes) return;
   const dow = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
   if(dow === "Sun") return;
