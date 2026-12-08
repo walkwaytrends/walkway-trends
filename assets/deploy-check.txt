@@ -1,1 +1,1 @@
-deploy retrigger 2026-12-07 19:37 JST — hero rotation fix (4ef927f)
+deploy retrigger 2026-12-08 18:30 JST — London week 2 (n=53) + NY Bags carried removal + NY F-019 corrections

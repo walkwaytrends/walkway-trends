@@ -13,7 +13,7 @@ const WT_CITIES = [
     areas:["Harajuku","Shibuya","Daikanyama","Shimokitazawa","Ginza"] },
   { id:"paris",   name:"Paris",    day:"Thursday", n:86, accounts:["@parisontrend","@ootd"],
     areas:["Le Marais","Saint-Germain","Canal Saint-Martin","Oberkampf","Palais Royal"] },
-  { id:"london",  name:"London",   day:"Tuesday",  n:81, accounts:["@uniformdisplay","@the___gloss"],
+  { id:"london",  name:"London",   day:"Tuesday",  n:53, accounts:["@uniformdisplay","@the___gloss"],
     areas:["Shoreditch","Soho","Camden","Notting Hill","Dalston"] },
   { id:"newyork", name:"New York", day:"Monday",   n:177, accounts:["@watchingnewyork","@ootd"],
     areas:["SoHo","Bushwick","Williamsburg","Lower East Side","Chelsea"] },
@@ -221,53 +221,77 @@ const WT_COUNT_PANELS = {
   },
 
   london: {
-    heroNum:"39",
-    heroLabel:"Trousers — London's No. 1 item, worn with long coats",
-    nLine:"n = 81 · Women 33 · Men 48",
-    intro:"London is the tailored city: trousers (58%) and long coats (43%) beat casual, leather shoes / loafers (33%) beat sneakers, and Camel / Tan browns (34%) nearly match Black (36%). It is also the plainest city — 81% no pattern. In the women's batch, bags (73%) edge even coats (67%).",
-    groups:[{ label:"", base:"", cats:[
-      wtCat("items", [
-        { name:"Trousers", count:39, pct:58 },
-        { name:"Bag", count:30, pct:45 },
-        { name:"Long coat", count:29, pct:43 },
-        { name:"Leather shoes / Loafers", count:22, pct:33, note:"Above sneakers (25%)" },
-      ]),
-      wtCat("colour", [
-        { name:"Black", count:24, pct:36, sw:"#0B0B0C" },
-        { name:"Brown / Tan / Camel", count:23, pct:34, note:"Nearly level with Black", shades:WT_PAL.brownGroup },
-        { name:"Blue", count:22, pct:33, shades:WT_PAL.blueGroup },
-        { name:"White", count:16, pct:24, sw:"#FFFFFF" },
-        { name:"Navy", count:2, pct:3, note:"Recorded as its own shade in the coding batch", sw:"#1B2A4A" },
-      ]),
-      wtCat("silhouette", [
-        { name:"Long", count:29, pct:43 },
-        { name:"Wide / Baggy", count:25, pct:37 },
-        { name:"Slim / Tailored", count:5, pct:7 },
-        { name:"Oversized", count:4, pct:6 },
-      ]),
-      wtCat("material", [
-        { name:"Denim", count:16, pct:24 },
-        { name:"Knit", count:16, pct:24 },
-        { name:"Wool / Tweed", count:11, pct:16 },
-        { name:"Fur / Faux fur", count:7, pct:10 },
-      ]),
-      wtCat("pattern", [
-        { name:"Plain", count:54, pct:81, note:"The five-city high — London skips print" },
-        { name:"Stripe", count:5, pct:7 },
-        { name:"Camouflage", count:2, pct:3 },
-        { name:"Check / Houndstooth", count:2, pct:3 },
-      ]),
-      wtCat("details", [
-        { name:"Sunglasses / Glasses", count:20, pct:30 },
-        { name:"Baseball cap", count:12, pct:18 },
-        { name:"Scarf", count:5, pct:7 },
-        { name:"Necktie", count:4, pct:6 },
-        { name:"Beanie", count:3, pct:4 },
-      ]),
-    ]}],
-    foot:"Shares are % of the 67 tallied looks (of the 81 counted)."
+    heroNum:"53",
+    heroLabel:"Long coats lead both genders — 61% of women's looks, 25% of men's",
+    nLine:"n = 53 · Women 33 · Men 20",
+    intro:"London is the long-coat week: women run on long coats (61%) over black trousers or denim, with shoulder bags as the detail; men follow with long coats (25%) but on thin evidence — only 9 of 20 outer colours were recorded. Fur (18% of women's looks) is the second outer story.",
+    groups:[
+      { label:"Women", base:"n = 33 looks", cats:[
+        wtCat("items", [
+          { name:"Long coats", count:20, pct:60.6, note:"The No. 1 item — fur-trim, puffer and floral variations included" },
+          { name:"Duffle coats", count:3, pct:9.1 },
+          { name:"Fur coats", count:3, pct:9.1 },
+          { name:"Leather jackets", count:2, pct:6.1 },
+        ]),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — outer main colour, share of looks", rows:[
+          { name:"Black", count:9, pct:27.3, sw:"#0B0B0C", note:"The No. 1 outer colour" },
+          { name:"Cream", count:6, pct:18.2, sw:"#F5EEDD" },
+          { name:"Camel", count:5, pct:15.2, sw:"#C19A6B" },
+          { name:"Brown (shade unknown)", count:5, pct:15.2, sw:"#6F4E37", note:"Listed separately — never a headline" },
+          { name:"Dark Brown", count:3, pct:9.1, sw:"#3B2416" }
+        ], foot:"" },
+        wtCat("silhouette", [
+          { name:"Wide bottoms", count:8, pct:24.2 },
+        ], "Only wide bottoms were recorded; the other 25 looks have no silhouette record."),
+        wtCat("material", [
+          { name:"Fur", count:6, pct:18.2 },
+          { name:"Leather", count:2, pct:6.1 },
+          { name:"Tweed", count:1, pct:3 },
+          { name:"Velvet", count:1, pct:3 },
+        ], "Recorded for 10 of 33 looks only — the ranking is among recorded looks."),
+        wtCat("pattern", [
+          { name:"Floral", count:1, pct:3 },
+          { name:"Check", count:1, pct:3 },
+          { name:"Black-white scarf", count:1, pct:3 },
+        ], "Recorded for 3 of 33 looks only — 'plain dominates' is not claimed."),
+        wtCat("details", [
+          { name:"Shoulder bags", count:15, pct:45.5, note:"83% of the 18 bag-carrying looks" },
+          { name:"Hats", count:5, pct:15.2, note:"Berets 4 · wide-brim 1" },
+          { name:"Sunglasses", count:4, pct:12.1 },
+        ]),
+      ]},
+      { label:"Men", base:"n = 20 looks", cats:[
+        wtCat("items", [
+          { name:"Long coats", count:5, pct:25, note:"The No. 1 item family — long coats 3 + overcoats 2" },
+          { name:"Duffle coats", count:3, pct:15 },
+        ], "All other items appear once each."),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — outer main colour, share of looks", rows:[
+          { name:"Black", count:2, pct:10, sw:"#0B0B0C", note:"The No. 1 recorded outer colour — one look ahead of the next" },
+          { name:"Olive", count:1, pct:5 },
+          { name:"Cream", count:1, pct:5, sw:"#F5EEDD" },
+          { name:"Dark Brown", count:1, pct:5, sw:"#3B2416" },
+          { name:"Tan", count:1, pct:5, sw:"#D2B48C" },
+          { name:"Camel", count:1, pct:5, sw:"#C19A6B" }
+        ], foot:"Recorded for 9 of 20 looks only; 11 looks (55%) are unrecorded." },
+        wtCat("silhouette", [
+          { name:"Wide / Loose bottoms", count:3, pct:15 },
+        ], "No other silhouette was recorded."),
+        wtCat("material", [
+          { name:"Suede", count:2, pct:10 },
+          { name:"Leather", count:1, pct:5 },
+        ], "Recorded for 3 of 20 looks only — no ranking is made."),
+        wtCat("pattern", [
+          { name:"Pinstripe", count:2, pct:10 },
+          { name:"Black-white scarf", count:1, pct:5 },
+        ], "Recorded for 3 of 20 looks only."),
+        wtCat("details", [
+          { name:"Hats", count:4, pct:20, note:"Baseball caps 2 · fedora 1 · flat cap 1" },
+          { name:"Sunglasses", count:3, pct:15 },
+        ]),
+      ]},
+    ],
+    foot:"London — week of Dec 1 – 7, 2026, counted in full from all 53 looks in the source posts (YouTube stills, Instagram embeds and the final patrol). Colours are outer main colours, share of looks. No week-on-week figures: last week's base was defined differently."
   },
-
   newyork: {
     heroNum:"177",
     heroLabel:"Looks counted in full — long coats × wide bottoms lead New York, on a denim lead for women",
@@ -280,7 +304,7 @@ const WT_COUNT_PANELS = {
           { name:"Trousers", count:36, pct:31.6, note:"Wide-leg trousers 29 of 36" },
           { name:"Long coats", count:33, pct:28.9, note:"The No. 1 outer layer — with trench coats, the long-coat family reaches 39 (34.2%)" },
           { name:"Leather jackets", count:14, pct:12.3 },
-          { name:"Fur items", count:13, pct:11.4, note:"Fur coats 8 + cropped fur jackets 5" },
+          { name:"Fur items", count:12, pct:10.5, note:"Fur coats 7 + cropped fur jackets 5" },
           { name:"Skirts", count:11, pct:9.6 },
         ]),
         { id:"colour", title:"Colour", note:"Palette · shade-level — one main colour per garment area, share of looks", rows:[
@@ -297,7 +321,7 @@ const WT_COUNT_PANELS = {
         ]),
         wtCat("material", [
           { name:"Leather-type", count:22, pct:19.3, note:"Outer material — the No. 1 among recorded looks" },
-          { name:"Fur", count:18, pct:15.8 },
+          { name:"Fur", count:17, pct:14.9 },
           { name:"Wool", count:6, pct:5.3 },
         ], "Outer material, counted by appearance. Not recorded for 49 looks (43.0%) — the ranking is among recorded looks."),
         wtCat("pattern", [
@@ -306,7 +330,6 @@ const WT_COUNT_PANELS = {
         ]),
         wtCat("details", [
           { name:"Shoulder bags", count:58, pct:50.9, note:"61% of the 95 bag-carrying looks" },
-          { name:"Bags carried", count:95, pct:83.3 },
           { name:"Sunglasses", count:35, pct:30.7 },
           { name:"Boots", count:32, pct:28.1 },
           { name:"Loafers", count:18, pct:15.8 },
@@ -348,7 +371,6 @@ const WT_COUNT_PANELS = {
           { name:"Baseball caps", count:18, pct:29, note:"The signature detail" },
           { name:"Hats worn", count:29, pct:46.8 },
           { name:"Sunglasses", count:21, pct:33.9 },
-          { name:"Bags carried", count:28, pct:45.2, note:"Totes 9 · shoulder 7 · crossbody 4" },
           { name:"Boots", count:12, pct:19.4 },
           { name:"Glasses", count:3, pct:4.8 },
         ]),
@@ -426,6 +448,16 @@ const WT_HEROES = {
     imgAlt:"AI-generated trend look: a woman in a black wool-look long coat and wide jeans with a black shoulder bag and sunglasses crossing a New York street",
     capTitle:"Black wool-look long coat × wide jeans × shoulder bag × sunglasses",
     capNote:"Built from New York's counted elements this week."
+  },
+  london: {
+    kicker:"Tuesday · London · Dec 1 – 7, 2026",
+    title:"Long coats take London.",
+    lede:"53 street looks counted in London this week. Long coats lead for women (61%) and men (25%) alike — black is the No. 1 outer colour for women (27%), and shoulder bags sit at 45% of women's looks.",
+    stats:[["53","Looks counted (n)"],["20","Looks shown"],["61%","Long coats — women (20 of 33)"]],
+    imgKey:"london-women",
+    imgAlt:"AI-generated trend look: a woman in a black fur-collar long coat and wide black trousers with a shoulder bag and sunglasses crossing a London street",
+    capTitle:"Black fur-collar long coat × wide black trousers × shoulder bag × sunglasses",
+    capNote:"Built from London's counted elements this week."
   },
   roundup: {
     kicker:"This Week · Nov 28 – Dec 5, 2026",
