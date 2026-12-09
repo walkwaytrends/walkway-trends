@@ -61,7 +61,7 @@ window.WT_SITE_CONFIG = { heroMode: "ai" };
 <div class="filterbar">
   <div class="wrap">
     <nav class="city-tabs" aria-label="Cities">
-      <a href="#tokyo">Tokyo</a><a href="#paris">Paris</a><a href="#london">London</a><a href="#newyork">New York</a><a href="#seoul">Seoul</a>
+      <a href="#newyork">New York</a><a href="#london">London</a><a href="#seoul">Seoul</a><a href="#paris">Paris</a><a href="#tokyo">Tokyo</a>
     </nav>
     <div class="gender-toggle" role="group" aria-label="Filter by gender">
       <button data-gender="All" class="active">All</button><button data-gender="Women">Women</button><button data-gender="Men">Men</button>
@@ -71,38 +71,34 @@ window.WT_SITE_CONFIG = { heroMode: "ai" };
 
 <main class="wrap" id="looks">
 
-  <section class="block" id="tokyo" data-city-section>
-    <div class="sec-head"><h2>Tokyo</h2><span class="sub">Fridays · n = 65 counted</span></div>
-    <p class="sec-note">Leather jackets and wide pants — Tokyo dresses by material, and its women break the pattern: white and cream over black.</p>
-    <div class="rail" data-rail="tokyo"></div>
-    <p class="empty-note">No looks match this filter yet this week.</p>
-  </section>
-
-  <section class="block" id="paris" data-city-section>
-    <div class="sec-head"><h2>Paris</h2><span class="sub">Thursdays · n = 86 counted</span></div>
-    <p class="sec-note">Fur and long coats for women; the most tailored men of the five cities — overcoats, wide trousers, leather shoes.</p>
-    <div class="rail" data-rail="paris"></div>
-    <p class="empty-note">No looks match this filter yet this week.</p>
-  </section>
-
-  <section class="block" id="london" data-city-section>
-    <div class="sec-head"><h2>London</h2><span class="sub">Tuesdays · n = 53 counted</span></div>
-    <p class="sec-note">Long coats lead both genders — women 61%, men 25% — with black the No. 1 outer colour for women and fur as the second outer story.</p>
-    <div class="rail" data-rail="london"></div>
-    <p class="empty-note">No looks match this filter yet this week.</p>
-  </section>
-
   <section class="block" id="newyork" data-city-section>
     <div class="sec-head"><h2>New York</h2><span class="sub">Mondays · n = 177 counted</span></div>
     <p class="sec-note">Long coats over wide bottoms for both genders — women run on denim (jeans 38%), men on trousers (63%) and baseball caps. Sunglasses: 31.8% of looks combined.</p>
     <div class="rail" data-rail="newyork"></div>
     <p class="empty-note">No looks match this filter yet this week.</p>
   </section>
-
+  <section class="block" id="london" data-city-section>
+    <div class="sec-head"><h2>London</h2><span class="sub">Tuesdays · n = 53 counted</span></div>
+    <p class="sec-note">Long coats lead both genders — women 61%, men 25% — with black the No. 1 outer colour for women and fur as the second outer story.</p>
+    <div class="rail" data-rail="london"></div>
+    <p class="empty-note">No looks match this filter yet this week.</p>
+  </section>
   <section class="block" id="seoul" data-city-section>
-    <div class="sec-head"><h2>Seoul</h2><span class="sub">Wednesdays · n = 80 counted</span></div>
-    <p class="sec-note">Not a coat city: puffers, fleece and nylon over oversized tops — and black at 85%.</p>
+    <div class="sec-head"><h2>Seoul</h2><span class="sub">Wednesdays · n = 72 counted</span></div>
+    <p class="sec-note">Jeans and trousers tie for women at 21% — men run on black trousers (34%) under short technical outers. Long coats stay absent: 4 of 71 looks.</p>
     <div class="rail" data-rail="seoul"></div>
+    <p class="empty-note">No looks match this filter yet this week.</p>
+  </section>
+  <section class="block" id="paris" data-city-section>
+    <div class="sec-head"><h2>Paris</h2><span class="sub">Thursdays · n = 86 counted</span></div>
+    <p class="sec-note">Fur and long coats for women; the most tailored men of the five cities — overcoats, wide trousers, leather shoes.</p>
+    <div class="rail" data-rail="paris"></div>
+    <p class="empty-note">No looks match this filter yet this week.</p>
+  </section>
+  <section class="block" id="tokyo" data-city-section>
+    <div class="sec-head"><h2>Tokyo</h2><span class="sub">Fridays · n = 65 counted</span></div>
+    <p class="sec-note">Leather jackets and wide pants — Tokyo dresses by material, and its women break the pattern: white and cream over black.</p>
+    <div class="rail" data-rail="tokyo"></div>
     <p class="empty-note">No looks match this filter yet this week.</p>
   </section>
 
@@ -111,60 +107,62 @@ window.WT_SITE_CONFIG = { heroMode: "ai" };
 <!-- AI TREND -->
 <div class="ai-section" id="ai-trend">
   <div class="wrap">
-    <div class="sec-head"><h2>The Week, Rebuilt by AI</h2><span class="sub" style="color:#aaa">Today: London — built from its counted elements</span></div>
+    <div class="sec-head"><h2>The Week, Rebuilt by AI</h2><span class="sub" style="color:#aaa">Today: Seoul — built from its counted elements</span></div>
     <div class="ai-grid">
       <article class="ai-card">
         <div class="card-media">
-          <img class="ph-img" data-ai-img="london-women" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a woman in a black fur-collar long coat and wide black trousers with a shoulder bag and sunglasses crossing a London street">
+          <img class="ph-img" data-ai-img="seoul-women" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a woman in a white oversized knit, blue denim jeans and white sneakers crossing a Seoul street">
           <span class="badge badge-ai" style="position:absolute;top:10px;left:10px;z-index:2">AI TREND ANALYSIS</span>
         </div>
         <div class="card-body">
-          <h3>Black fur-collar long coat × wide black trousers × shoulder bag × sunglasses</h3>
-          <p>Built from London women's verified elements: long coats lead at 61% (20 of 33 looks), black is the No. 1 outer colour (27%), fur appears in 18% of looks, and the bag is a shoulder bag — 45% of women's looks, 83% of the looks that carry a bag.</p>
-          <div class="chips"><span class="chip">Long coat · Black</span><span class="chip">Fur collar</span><span class="chip">Wide black trousers</span><span class="chip">Shoulder bag</span><span class="chip">Sunglasses</span></div>
+          <h3>White oversized knit × blue denim jeans × white sneakers</h3>
+          <p>Built from Seoul women’s verified elements: jeans tie as the No. 1 item (21%), knit is the No. 1 material by appearance (28%) and oversized is the leading silhouette tag (18%) — and with no black jeans recorded, the denim stays blue.</p>
+          <div class="chips"><span class="chip">Oversized knit · White</span><span class="chip">Jeans · Denim Blue</span><span class="chip">White sneakers</span></div>
           <p class="ai-note">AI-generated image — not a real person</p>
-          <button class="like-btn" data-like="ai-london-women" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
+          <button class="like-btn" data-like="ai-seoul-women" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
         </div>
       </article>
       <article class="ai-card">
         <div class="card-media">
-          <img class="ph-img" data-ai-img="london-men" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a man in a black long coat and black trousers with a baseball cap crossing a London street">
+          <img class="ph-img" data-ai-img="seoul-men" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a man in a black puffer jacket and black wide trousers crossing a Seoul street">
           <span class="badge badge-ai" style="position:absolute;top:10px;left:10px;z-index:2">AI TREND ANALYSIS</span>
         </div>
         <div class="card-body">
-          <h3>Black long coat × black trousers × baseball cap</h3>
-          <p>Built from London men's verified elements: long coats lead at 25% (5 of 20 looks) — the joint top item family — black is the No. 1 recorded outer colour, and baseball caps are the most-worn hat.</p>
-          <div class="chips"><span class="chip">Long coat · Black</span><span class="chip">Black trousers</span><span class="chip">Baseball cap</span></div>
+          <h3>Black puffer jacket × black wide trousers</h3>
+          <p>Built from Seoul men’s verified elements: trousers are the No. 1 item (34%, 8 of the 11 in a wide cut), Black is the No. 1 main colour (32% of recorded main colours), and puffer jackets tie as the top outer layer (16%).</p>
+          <div class="chips"><span class="chip">Puffer jacket · Black</span><span class="chip">Wide trousers · Black</span></div>
           <p class="ai-note">AI-generated image — not a real person</p>
-          <button class="like-btn" data-like="ai-london-men" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
-        </div>
-      </article>
-    </div>
-        <div class="card-body">
-          <h3>Black wool-look long coat × wide jeans × shoulder bag × sunglasses</h3>
-          <p>Built from New York women's verified elements: long coat families are the No. 1 outer layer (34%), jeans the No. 1 item (38%, wide fits lead), shoulder bags appear in 51% of all women's looks — 61% of the 95 bag-carrying looks — sunglasses sit at 31%, and Black is the No. 1 colour (outer main colour, 33%).</p>
-          <div class="chips"><span class="chip">Long coat · Black</span><span class="chip">Wide jeans</span><span class="chip">Shoulder bag</span><span class="chip">Sunglasses</span></div>
-          <p class="ai-note">AI-generated image — not a real person</p>
-          <button class="like-btn" data-like="ai-ny-women" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
-        </div>
-      </article>
-      <article class="ai-card">
-        <div class="card-media">
-          <img class="ph-img" data-ai-img="ny-men" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a man in a black wool-look long coat and wide-leg trousers with sunglasses crossing a New York street">
-          <span class="badge badge-ai" style="position:absolute;top:10px;left:10px;z-index:2">AI TREND ANALYSIS</span>
-        </div>
-        <div class="card-body">
-          <h3>Black wool-look long coat × wide-leg trousers × sunglasses</h3>
-          <p>Built from New York men's verified elements: long coat families reach 29% — in the joint lead among specific items, alongside wide-leg trousers and jeans — trousers overall reach 63%, sunglasses sit at 34%, and Black is the No. 1 colour (outer main colour, 24%).</p>
-          <div class="chips"><span class="chip">Long coat · Black</span><span class="chip">Wide-leg trousers</span><span class="chip">Sunglasses</span></div>
-          <p class="ai-note">AI-generated image — not a real person</p>
-          <button class="like-btn" data-like="ai-ny-men" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
+          <button class="like-btn" data-like="ai-seoul-men" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
         </div>
       </article>
     </div>
     <h3 class="ai-week-title">This Week's AI Trends</h3>
     <p class="ai-week-note">The past days of this week, newest first — kept for seven days.</p>
     <div class="rail ai-week-rail">
+      <article class="card ai-week-card">
+        <div class="card-media">
+          <img class="ph-img" data-ai-img="london-women" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a woman in a black fur-collar long coat and wide black trousers with a shoulder bag and sunglasses crossing a London street">
+          <span class="badge badge-ai" style="position:absolute;top:10px;left:10px;z-index:2">AI TREND ANALYSIS</span>
+        </div>
+        <div class="card-body">
+          <p class="ai-week-when">Tue · Dec 8 · London</p>
+          <p class="card-items">Black fur-collar long coat × wide black trousers × shoulder bag × sunglasses</p>
+          <p class="ai-note">AI-generated image — not a real person</p>
+          <button class="like-btn" data-like="ai-london-women" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
+        </div>
+      </article>
+      <article class="card ai-week-card">
+        <div class="card-media">
+          <img class="ph-img" data-ai-img="london-men" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a man in a black long coat and black trousers with a baseball cap crossing a London street">
+          <span class="badge badge-ai" style="position:absolute;top:10px;left:10px;z-index:2">AI TREND ANALYSIS</span>
+        </div>
+        <div class="card-body">
+          <p class="ai-week-when">Tue · Dec 8 · London</p>
+          <p class="card-items">Black long coat × black trousers × baseball cap</p>
+          <p class="ai-note">AI-generated image — not a real person</p>
+          <button class="like-btn" data-like="ai-london-men" data-base="0"><span class="heart">♥</span><span class="like-count">0</span></button>
+        </div>
+      </article>
       <article class="card ai-week-card">
         <div class="card-media">
           <img class="ph-img" data-ai-img="ny-women" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="AI-generated trend look: a woman in a black wool-look long coat and wide jeans with a black shoulder bag and sunglasses crossing a New York street">
