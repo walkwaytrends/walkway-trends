@@ -1,1 +1,1 @@
-deploy retrigger 2026-12-09 18:30 JST — Seoul week 2 (n=72)
+deploy retrigger 2026-12-10 18:30 JST — Paris week 2 (n=46)
