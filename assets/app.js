@@ -406,12 +406,29 @@ function panelHTML(id){
   if(p.foot) h += '<p class="count-foot">' + esc(p.foot) + '</p>';
   return h;
 }
+/* Most recent weekday city with a hero entry (i.e. posted this week).
+   Walks back from the given city through Mon newyork → Tue london →
+   Wed seoul → Thu paris → Fri tokyo. Returns null when none has an
+   entry yet (e.g. Friday morning before Tokyo's first post, when the
+   top page must still show Thursday's Paris, not the static roundup). */
+function wtLatestPostedCity(today){
+  const order = ["newyork", "london", "seoul", "paris", "tokyo"];
+  const idx = order.indexOf(today);
+  if(idx < 0) return null;
+  for(let i = idx; i >= 0; i--){
+    if(typeof WT_HEROES !== "undefined" && WT_HEROES && WT_HEROES[order[i]]) return order[i];
+  }
+  return null;
+}
 /* Count default tab: "today" resolves to the day's city in Japan
    time (Mon New York · Tue London · Wed Seoul · Thu Paris · Fri
-   Tokyo); weekends resolve to All Cities. */
+   Tokyo); weekends resolve to All Cities. When today's city has not
+   posted yet this week, falls back to the most recent posted city. */
 function wtTodayPanel(){
   const dow = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
-  return { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" }[dow] || "all";
+  const today = { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" }[dow];
+  if(!today) return "all";
+  return wtLatestPostedCity(today) || "all";
 }
 function renderCount(){
   document.querySelectorAll("[data-count-block]").forEach(block => {
@@ -458,8 +475,13 @@ function applyHeroRotation(){
   if(!heroes) return;
   const dow = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
   if(dow === "Sun") return;
-  const key = dow === "Sat" ? "roundup" :
-    ({ Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" })[dow];
+  let key;
+  if(dow === "Sat"){
+    key = "roundup";
+  } else {
+    const today = { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" }[dow];
+    key = wtLatestPostedCity(today);
+  }
   const h = key && heroes[key];
   if(!h) return;
   const hero = document.querySelector("[data-hero]");
