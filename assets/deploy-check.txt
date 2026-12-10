@@ -1,1 +1,2 @@
 deploy retrigger 2026-12-10 18:30 JST — Paris week 2 (n=46)
+AI rail fix 2026-12-10 19:2x JST — added missing Seoul pair (Wed · Dec 9) to This Week's AI Trends rail (omitted in Dec 9 Seoul deploy)
