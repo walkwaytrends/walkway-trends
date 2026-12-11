@@ -1,12 +1,12 @@
-/* Walkway Trends — production dataset
-   Real counted data for the week of Nov 28 – Dec 5, 2026.
-   Source of truth: assets/counts-production.json (final compile,
-   364 looks) and the pro trend analysis built from it. Percentages are
-   share of looks. This is the first counted week, so there is no
-   week-on-week change and no trend stage anywhere below. */
+/* Walkway Trends — production dataset (GENERATED — do not hand-edit)
+   Generated from files/canonical-data.json by files/generate-site-data.py.
+   Rolling current-week view: each city shows its latest posted week
+   (see each panel's foot for its counted window). Percentages are share
+   of looks unless a panel foot says otherwise; each row's denominator
+   is recorded in canonical-data.json. */
 "use strict";
 
-const WT_WEEK = "Nov 28 – Dec 5, 2026";
+const WT_WEEK = "Dec 7 – 13, 2026";
 
 const WT_CITIES = [
   { id:"newyork", name:"New York", day:"Monday",   n:177, accounts:["@watchingnewyork","@ootd"],
@@ -17,7 +17,7 @@ const WT_CITIES = [
     areas:["Seongsu","Hannam","Hongdae","Apgujeong","Mangwon"] },
   { id:"paris",   name:"Paris",    day:"Thursday", n:46, accounts:["@parisontrend","@ootd"],
     areas:["Le Marais","Saint-Germain","Canal Saint-Martin","Oberkampf","Palais Royal"] },
-  { id:"tokyo",   name:"Tokyo",    day:"Friday",   n:65, accounts:["@drop_tokyo","@stylearena.jp"],
+  { id:"tokyo",   name:"Tokyo",    day:"Friday",   n:50, accounts:["@drop_tokyo","@stylearena.jp"],
     areas:["Harajuku","Shibuya","Daikanyama","Shimokitazawa","Ginza"] },
 ];
 
@@ -57,7 +57,6 @@ const WT_COUNT_PANELS = {
     intro:"Read at item level, the shared story splits: long coats lead in four cities — London, Paris, New York, Tokyo — but not Seoul, where puffers and fleece take over. Black is No. 1 everywhere, but the story is the depth, not the rank: saturated in Seoul (85%), contested in New York and London (36% each).",
     groups:[{ label:"", base:"", cats:[
       wtCat("items", [
-        { name:"Trousers & wide pants", count:148, pct:40.7, note:"Wide fits lead the bottom half in every city" },
         { name:"Jeans", count:57, pct:15.7 },
       ], "Bags aren't ranked as an item this week — bag types weren't recorded, so all 118 carried bags are type-unknown. The carry rate is a contrast only: Paris women 60% · New York 46% · London 45% · Tokyo 32% · Seoul 18%."),
       wtCat("colour", [
@@ -104,11 +103,10 @@ const WT_COUNT_PANELS = {
       { label:"Women", base:"n = 114 looks", cats:[
         wtCat("items", [
           { name:"Jeans", count:43, pct:37.7, note:"The No. 1 item — wide fits lead (32)" },
-          { name:"Trousers", count:36, pct:31.6, note:"Wide-leg trousers 29 of 36" },
+          { name:"Wide-Leg Trousers", count:29, pct:25.4, note:"Of the trousers family of 36; bare 'Trousers' is not used as a headline" },
           { name:"Long coats", count:33, pct:28.9, note:"The No. 1 outer layer — with trench coats, the long-coat family reaches 39 (34.2%)" },
           { name:"Leather jackets", count:14, pct:12.3 },
           { name:"Fur items", count:12, pct:10.5, note:"Fur coats 7 + cropped fur jackets 5" },
-          { name:"Skirts", count:11, pct:9.6 },
         ]),
         { id:"colour", title:"Colour", note:"Palette · shade-level — one main colour per garment area, share of looks", rows:[
           { name:"Outer — Black", count:38, pct:33.3, sw:"#0B0B0C", note:"The No. 1 outer colour" },
@@ -134,7 +132,6 @@ const WT_COUNT_PANELS = {
         wtCat("details", [
           { name:"Shoulder bags", count:58, pct:50.9, note:"61% of the 95 bag-carrying looks" },
           { name:"Sunglasses", count:35, pct:30.7 },
-          { name:"Boots", count:32, pct:28.1 },
           { name:"Loafers", count:18, pct:15.8 },
           { name:"Glasses", count:8, pct:7 },
           { name:"Hats", count:15, pct:13.2, note:"Baseball caps 6 · beanies 4 · berets 3" },
@@ -142,7 +139,6 @@ const WT_COUNT_PANELS = {
       ]},
       { label:"Men", base:"n = 62 looks", cats:[
         wtCat("items", [
-          { name:"Trousers", count:39, pct:62.9, note:"The No. 1 item group — wide 18 · straight 13" },
           { name:"Jeans", count:18, pct:29, note:"Wide fits 11 of 18" },
           { name:"Long coats", count:15, pct:24.2, note:"With trench coats, the long-coat family reaches 18 (29.0%)" },
           { name:"Military jackets", count:9, pct:14.5, note:"Bomber types 6 of 9" },
@@ -174,7 +170,6 @@ const WT_COUNT_PANELS = {
           { name:"Baseball caps", count:18, pct:29, note:"The signature detail" },
           { name:"Hats worn", count:29, pct:46.8 },
           { name:"Sunglasses", count:21, pct:33.9 },
-          { name:"Boots", count:12, pct:19.4 },
           { name:"Glasses", count:3, pct:4.8 },
         ]),
       ]},
@@ -262,10 +257,8 @@ const WT_COUNT_PANELS = {
       { label:"Women", base:"n = 39 looks", cats:[
         wtCat("items", [
           { name:"Jeans", count:8, pct:20.5, note:"The No. 1 item — tied with trousers; no black jeans recorded" },
-          { name:"Trousers", count:8, pct:20.5, note:"The No. 1 item — tied with jeans; wide fits 4 of 8" },
           { name:"Hoodie", count:6, pct:15.4 },
           { name:"Knit sweater", count:6, pct:15.4 },
-          { name:"Skirt", count:5, pct:12.8 },
           { name:"Puffer jacket", count:4, pct:10.3 },
           { name:"Sweatshirt", count:4, pct:10.3 },
           { name:"Cardigan", count:3, pct:7.7 },
@@ -317,7 +310,7 @@ const WT_COUNT_PANELS = {
       ]},
       { label:"Men", base:"n = 32 looks", cats:[
         wtCat("items", [
-          { name:"Trousers", count:11, pct:34.4, note:"The No. 1 item — wide fits 8 of 11" },
+          { name:"Wide-Leg Trousers", count:8, pct:25, note:"Of the trousers family of 11; bare 'Trousers' is not used as a headline" },
           { name:"Jeans", count:9, pct:28.1 },
           { name:"Puffer jacket", count:5, pct:15.6, note:"Tied as the top outer layer" },
           { name:"Military jacket", count:5, pct:15.6, note:"Tied as the top outer layer" },
@@ -383,7 +376,6 @@ const WT_COUNT_PANELS = {
           { name:"Long coat", count:4, pct:15.4 },
           { name:"Fur coat", count:4, pct:15.4, note:"Tied as the top outer layer" },
           { name:"Knit sweater", count:4, pct:15.4 },
-          { name:"Skirt", count:3, pct:11.5 },
           { name:"Puffer jacket", count:2, pct:7.7 },
         ], "Duffle coats 1 · trench coats 1 · fur jackets 1 · dresses 1."),
         { id:"colour", title:"Colour", note:"Palette · shade-level — all parts combined, share of main-colour records (Women 47 / Men 48)", rows:[
@@ -431,8 +423,6 @@ const WT_COUNT_PANELS = {
         wtCat("items", [
           { name:"Long coat", count:10, pct:50, note:"The No. 1 item" },
           { name:"Knit sweater", count:7, pct:35 },
-          { name:"Shirt", count:3, pct:15 },
-          { name:"T-shirt", count:3, pct:15 },
           { name:"Jeans", count:2, pct:10 },
           { name:"Tailored jacket", count:2, pct:10 },
         ], "Blazers 1 · leather jackets 1 · capes 1 · puffer jackets 1."),
@@ -480,51 +470,113 @@ const WT_COUNT_PANELS = {
     foot:"Paris — week of Dec 1 – 8, 2026, counted in full from all 46 looks in the source posts (Instagram embeds and YouTube interviews). Colours are all main colours combined across garment areas, share of main-colour records (Women 47 / Men 48). No week-on-week figures: last week's base was defined differently."
   },
   tokyo: {
-    heroNum:"36",
-    heroLabel:"Wide pants — Tokyo's No. 1 bottom, topped with its signature leather jacket",
-    nLine:"n = 65 · Women 34 · Men 31",
-    intro:"Tokyo dresses by material: leather jackets lead the primary count (5 of 15 outer layers, 33%), and knit / cardigan layering is the second story. Women break the five-city pattern — in the women's batch, White / Cream (67%) beats Black. Fair Isle knit appears only in Tokyo.",
-    groups:[{ label:"", base:"", cats:[
-      wtCat("items", [
-        { name:"Wide pants / Trousers", count:36, pct:55 },
-        { name:"Bag", count:21, pct:32 },
-        { name:"Knit / Cardigan tops", count:17, pct:26, note:"Layered, not just for warmth" },
-      ]),
-      wtCat("colour", [
-        { name:"Black", count:42, pct:65, sw:"#0B0B0C" },
-        { name:"Brown / Beige", count:28, pct:43, shades:WT_PAL.brownGroup },
-        { name:"White / Cream", count:26, pct:40, note:"Women's batch: White / Cream leads at 67%", shades:WT_PAL.whiteGroup },
-        { name:"Blue / Light blue", count:18, pct:28, shades:WT_PAL.blueGroup },
-        { name:"Grey", count:12, pct:18, shades:WT_PAL.greyGroup },
-        { name:"Red / Burgundy", count:10, pct:15, shades:WT_PAL.redGroup },
-      ]),
-      wtCat("silhouette", [
-        { name:"Wide bottom", count:33, pct:51 },
-        { name:"Oversized top", count:28, pct:43 },
-        { name:"Long", count:10, pct:15 },
-        { name:"Relaxed", count:9, pct:14 },
-      ]),
-      wtCat("material", [
-        { name:"Leather", count:18, pct:28, note:"No.1 material — the leather jacket city" },
-        { name:"Knit", count:17, pct:26 },
-        { name:"Denim", count:15, pct:23 },
-        { name:"Wool-look", count:10, pct:15 },
-      ]),
-      wtCat("pattern", [
-        { name:"Plain", count:40, pct:62 },
-        { name:"Graphic", count:4, pct:6 },
-        { name:"Floral", count:4, pct:6 },
-        { name:"Check", count:3, pct:5 },
-      ]),
-      wtCat("details", [
-        { name:"Sunglasses", count:10, pct:15 },
-        { name:"Hat — type not recorded", count:5, pct:8 },
-        { name:"Baseball cap", count:4, pct:6 },
-        { name:"Layering", count:3, pct:5 },
-        { name:"Scarf (draped)", count:2, pct:3 },
-      ]),
-    ]}],
-    foot:""
+    heroNum:"50",
+    heroLabel:"Cardigan 23% leads women — Black × Wide-Leg Trousers 25% leads men",
+    nLine:"n = 50 · Women 30 · Men 20",
+    intro:"Tokyo closes Week 2 on knit cardigans and long skirts for women, and black leather jackets over wide-leg trousers for men. Black is the No. 1 main colour for both genders (42% of women's colour records, 39% of men's), long coats are nearly absent (2 of 50 looks), and the women's headline is the knit cardigan (7/30, 23.3%), the No. 1 specific item by count; the long-skirt shape (5) is the leading skirt subtype, from a skirt family of 9.",
+    groups:[
+      { label:"Women", base:"n = 30 looks", cats:[
+        wtCat("items", [
+          { name:"Cardigan", count:7, pct:23.3, note:"Headline item — the No. 1 specific item by count for women (7/30, 23.3%); worn as the outermost layer in 5 of 7 looks" },
+          { name:"Wide-Leg Trousers", count:6, pct:20, note:"Of the trousers family of 9; bare 'Trousers' is not used as a headline" },
+          { name:"Long Skirt", count:5, pct:16.7, note:"The long-skirt shape (maxi 3 + pleated 2); the skirt family is 9/30, but bare 'Skirt' is not used as a headline" },
+          { name:"Knit sweater", count:3, pct:10 },
+          { name:"Blazer", count:3, pct:10 },
+          { name:"Jeans", count:3, pct:10, note:"Denim Blue 2 · Indigo 1; no black jeans" },
+          { name:"Shorts", count:3, pct:10 },
+          { name:"Long coat", count:2, pct:6.7 },
+          { name:"Fur jacket", count:2, pct:6.7 },
+        ], "Skirt family 9/30 and trousers family 9/30 tie as the top families; subtypes are shown above instead of the bare family names."),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — all parts combined, share of main-colour records (Women 52 / Men 51)", rows:[
+          { name:"Black", count:22, pct:42.3, sw:"#0B0B0C", note:"The No. 1 main colour — in 50.0% of looks" },
+          { name:"Denim Blue", count:3, pct:5.8, sw:"#4A6FA5" },
+          { name:"Pink", count:2, pct:3.8 },
+          { name:"White", count:2, pct:3.8, sw:"#FFFFFF" },
+          { name:"Charcoal", count:2, pct:3.8, sw:"#3A3F44" },
+          { name:"Multicolour", count:8, pct:15.4, note:"Listed separately — never a headline" },
+          { name:"Brown (shade unknown)", count:5, pct:9.6, sw:"#6F4E37", note:"Listed separately — never a headline" }
+        ], foot:"Shade-unknown records (14 of 52) are listed separately and never used as a headline." },
+        wtCat("silhouette", [
+          { name:"Oversized", count:9, pct:30, note:"The leading silhouette tag" },
+          { name:"Wide", count:7, pct:23.3 },
+          { name:"Long", count:6, pct:20 },
+          { name:"Cropped", count:3, pct:10 },
+        ]),
+        wtCat("material", [
+          { name:"Knit", count:8, pct:26.7, note:"The No. 1 material by appearance" },
+          { name:"Wool-look", count:5, pct:16.7 },
+          { name:"Leather", count:4, pct:13.3 },
+          { name:"Denim", count:4, pct:13.3 },
+          { name:"Velour", count:2, pct:6.7 },
+          { name:"Fur", count:2, pct:6.7 },
+        ], "Counted by look, by appearance."),
+        wtCat("pattern", [
+          { name:"Plain", count:15, pct:50 },
+          { name:"Floral", count:4, pct:13.3 },
+          { name:"Check (type unknown)", count:3, pct:10 },
+          { name:"Stripe", count:3, pct:10 },
+          { name:"Pattern unknown", count:3, pct:10 },
+        ]),
+        wtCat("details", [
+          { name:"Shoulder bags", count:6, pct:20, note:"Of the 12 looks with a bag type recorded" },
+          { name:"Glasses", count:3, pct:10 },
+          { name:"Sunglasses", count:3, pct:10 },
+          { name:"Beanie", count:2, pct:6.7 },
+        ], "Bag types recorded for 12 of 30 looks only — no carry rate is calculated."),
+      ]},
+      { label:"Men", base:"n = 20 looks", cats:[
+        wtCat("items", [
+          { name:"Wide-Leg Trousers", count:5, pct:25, note:"The No. 1 headline — Black × Wide-Leg Trousers; of the trousers family of 7" },
+          { name:"Jeans", count:5, pct:25, note:"Tied as the No. 1 item; wide fits 2 of 5" },
+          { name:"Leather jacket", count:4, pct:20, note:"All Black, all leather — Tokyo's signature outer, carried from Week 1" },
+          { name:"Knit sweater", count:4, pct:20 },
+          { name:"Cargo pants", count:2, pct:10 },
+          { name:"Cardigan", count:2, pct:10 },
+        ], "Trousers family 7/20 is the top family; the subtype name is used instead of the bare family name. The leather-jacket + wide-leg-trousers pairing in the AI image is a composite of the two lead elements, not an observed single look."),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — all parts combined, share of main-colour records (Women 52 / Men 51)", rows:[
+          { name:"Black", count:20, pct:39.2, sw:"#0B0B0C", note:"The No. 1 main colour — in 65.0% of looks" },
+          { name:"White", count:5, pct:9.8, sw:"#FFFFFF" },
+          { name:"Denim Blue", count:3, pct:5.9, sw:"#4A6FA5" },
+          { name:"Tan", count:3, pct:5.9, sw:"#D2B48C" },
+          { name:"Indigo", count:2, pct:3.9, sw:"#2C3E70" },
+          { name:"Beige", count:2, pct:3.9, sw:"#E3D5C0" },
+          { name:"Grey (shade unknown)", count:4, pct:7.8, note:"Listed separately — never a headline" },
+          { name:"Brown (shade unknown)", count:3, pct:5.9, sw:"#6F4E37", note:"Listed separately — never a headline" },
+          { name:"Multicolour", count:2, pct:3.9, note:"Listed separately — never a headline" }
+        ], foot:"Shade-unknown records (10 of 51) are listed separately and never used as a headline." },
+        wtCat("silhouette", [
+          { name:"Oversized", count:7, pct:35, note:"Tied as the leading silhouette tag" },
+          { name:"Wide", count:7, pct:35, note:"Tied as the leading silhouette tag" },
+          { name:"Straight", count:3, pct:15 },
+          { name:"Cropped", count:2, pct:10 },
+          { name:"Slim", count:1, pct:5 },
+        ]),
+        wtCat("material", [
+          { name:"Denim", count:7, pct:35, note:"The No. 1 material by appearance" },
+          { name:"Leather", count:4, pct:20 },
+          { name:"Knit", count:4, pct:20 },
+          { name:"Cotton", count:3, pct:15 },
+          { name:"Fur", count:2, pct:10 },
+          { name:"Corduroy", count:2, pct:10 },
+        ], "Counted by look, by appearance."),
+        wtCat("pattern", [
+          { name:"Plain", count:10, pct:50 },
+          { name:"Stripe", count:2, pct:10 },
+          { name:"Graphic / Print", count:2, pct:10 },
+          { name:"Check (type unknown)", count:1, pct:5 },
+          { name:"Dot", count:1, pct:5 },
+          { name:"Camouflage", count:1, pct:5 },
+          { name:"Pattern unknown", count:4, pct:20 },
+        ]),
+        wtCat("details", [
+          { name:"Sunglasses", count:6, pct:30 },
+          { name:"Shoulder bags", count:4, pct:20, note:"Of the 6 looks with a bag type recorded" },
+          { name:"Glasses", count:3, pct:15 },
+          { name:"Beanie", count:1, pct:5 },
+        ], "Bag types recorded for 6 of 20 looks only — no carry rate is calculated."),
+      ]},
+    ],
+    foot:"Tokyo — week of Dec 3 – 9, 2026, counted in full from all 50 looks in the source posts (Instagram and FASHIONSNAP). Colours are all main colours combined across garment areas, share of main-colour records (Women 52 / Men 51). No week-on-week figures: last week's base was defined differently."
   },
 };
 
@@ -578,6 +630,16 @@ const WT_HEROES = {
     imgAlt:"AI-generated trend look: a woman in a black long coat and blue wide jeans with a knit top crossing a Paris street",
     capTitle:"Black long coat × blue wide jeans × knit top",
     capNote:"Built from Paris's counted elements this week."
+  },
+  tokyo: {
+    kicker:"Friday · Tokyo · Dec 3 – 9, 2026",
+    title:"Cardigans and wide-leg trousers take Tokyo.",
+    lede:"50 street looks counted in Tokyo this week. Cardigans lead women at 23% and black wide-leg trousers lead men at 25% — black is the No. 1 main colour for both genders, at 42% of women's colour records and 39% of men's.",
+    stats:[["50","Looks counted (n)"],["20","Looks shown"],["23%","Cardigan — the No. 1 item (women)"]],
+    imgKey:"tokyo-women",
+    imgAlt:"AI-generated trend look: a woman in a black knit cardigan and long pleated skirt with black boots crossing a Tokyo street",
+    capTitle:"Black knit cardigan × long pleated skirt × black boots",
+    capNote:"Built from Tokyo's counted elements this week."
   },
   roundup: {
     kicker:"This Week · Nov 28 – Dec 5, 2026",
