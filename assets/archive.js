@@ -151,6 +151,22 @@ const LOCKED_END = "2026-12-03";
 function isLockedDate(iso){
   return iso >= ARCHIVE_START && iso <= LOCKED_END;
 }
+/* "Today" in Asia/Tokyo, computed dynamically (never hard-coded):
+   the archive only allows selecting up to yesterday. */
+function tokyoTodayStr(){
+  return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" });
+}
+function addDaysISO(iso, n){
+  const d = parseISO(iso);
+  d.setDate(d.getDate() + n);
+  return toISODate(d);
+}
+/* Today and future dates can never be selected: in the morning the
+   day's post has not been published yet, and future days have no
+   data at all. Selectable dates end at yesterday. */
+function isNotYetSelectable(iso){
+  return iso >= tokyoTodayStr();
+}
 
 /* ---------- rendering the selected day ---------- */
 function aiCardHTML(ai, imgKey, gender){
@@ -171,7 +187,7 @@ function renderDay(dateStr){
   const box = document.getElementById("archive-day");
   if(!box) return;
   const head = document.getElementById("archive-day-head");
-  if(isLockedDate(dateStr) || dateStr < ARCHIVE_START){
+  if(isLockedDate(dateStr) || dateStr < ARCHIVE_START || isNotYetSelectable(dateStr)){
     if(head) head.textContent = dayLabel(dateStr);
     box.innerHTML = '<p class="empty-note show">No data for this date yet.</p>';
     return;
@@ -232,7 +248,6 @@ function renderCalendar(){
   if(label) label.textContent = monthName;
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   const startCol = (first.getDay() + 6) % 7; /* Mon-first */
-  const todayStr = toISODate(new Date());
   let h = '<div class="cal-head">' + DOW_HEAD.map(d => '<span>' + d + '</span>').join("") + '</div>' +
     '<div class="cal-grid">';
   for(let i = 0; i < startCol; i++) h += '<span class="cal-cell cal-blank"></span>';
@@ -243,7 +258,7 @@ function renderCalendar(){
       h += '<span class="cal-cell cal-blank"></span>';
       continue;
     }
-    if(isLockedDate(iso)){
+    if(isLockedDate(iso) || isNotYetSelectable(iso)){
       h += '<button type="button" class="cal-cell locked" data-date="' + iso + '" disabled aria-label="Not selectable">' +
         '<span class="cal-num">' + day + '</span></button>';
       continue;
@@ -252,7 +267,6 @@ function renderCalendar(){
     const cls = ["cal-cell"];
     if(found) cls.push("has-data");
     if(iso === selectedDate) cls.push("selected");
-    if(iso === todayStr) cls.push("today");
     let tag = "";
     if(found){
       tag = found.kind === "roundup" ? "5 Cities" :
@@ -287,17 +301,17 @@ function updateCalNav(){
 
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  const now = new Date();
-  /* Default: today if it has data, otherwise the latest date with data. */
-  let def = toISODate(now);
-  if(!archiveFor(def)){
-    const keys = Object.keys((typeof WT_ARCHIVE !== "undefined" && WT_ARCHIVE.weeks) || {}).sort();
-    if(keys.length){
-      const lastMonday = parseISO(keys[keys.length - 1]);
-      lastMonday.setDate(lastMonday.getDate() + 6); /* Sunday of the last week */
-      def = toISODate(lastMonday);
-      if(!archiveFor(def)) def = keys[keys.length - 1];
-    }
+  /* Default: the latest selectable date — yesterday in Tokyo (today
+     and future dates can never be selected). Walk back while the day
+     has no data (e.g. a Week 1 weekday). */
+  let def = addDaysISO(tokyoTodayStr(), -1);
+  let guard = 0;
+  while(guard < 120 && def >= ARCHIVE_START && !archiveFor(def)){
+    def = addDaysISO(def, -1);
+    guard++;
+  }
+  if(!archiveFor(def) || def < ARCHIVE_START){
+    def = addDaysISO(tokyoTodayStr(), -1);
   }
   selectedDate = def;
   const d = parseISO(def);
