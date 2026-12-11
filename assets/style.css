@@ -24,11 +24,17 @@ a{color:inherit}
 .main-nav a{text-decoration:none;color:#ddd}
 .main-nav a:hover{color:#fff}
 @media(max-width:640px){.main-nav{display:none}}
-/* crosswalk strip along the header's bottom edge, as in the mockup:
-   diagonal black/white stripes (a zebra crossing seen at an angle).
-   Pure CSS (::after) so all 11 pages pick it up with no HTML change.
-   Decorative only; sits below the logo/nav row and never overlaps it. */
-.site-head::after{content:"";display:block;height:14px;background:repeating-linear-gradient(-45deg,var(--white) 0,var(--white) 26px,var(--black) 26px,var(--black) 52px);border-top:3px solid var(--black)}
+/* crosswalk strip: a standalone divider directly beneath the header,
+   as in the mockup — diagonal black/white stripes (a zebra crossing
+   seen at an angle). It is deliberately NOT part of the sticky header:
+   when the stripe was the header's ::after, it formed the sticky
+   element's bottom edge, so on scroll it bisected the hero's large
+   stat numbers — their tops hid behind the diagonal stripes and
+   "364" read as "304". As a separate in-flow element the stripe
+   scrolls away with the page, and the sticky header's bottom edge is
+   solid black, so scrolling content is cleanly occluded. One div
+   after </header> on each page picks it up. */
+.crosswalk-strip{display:block;height:14px;background:repeating-linear-gradient(-45deg,var(--white) 0,var(--white) 26px,var(--black) 26px,var(--black) 52px);border-top:3px solid var(--black)}
 
 /* ---------- hero ---------- */
 .hero{background:var(--black);color:var(--white)}

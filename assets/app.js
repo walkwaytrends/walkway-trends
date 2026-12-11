@@ -490,12 +490,16 @@ function renderCount(){
 }
 
 /* ---------- hero rotation (the day's face) ----------
-   Weekdays show that day's city hero from WT_HEROES (data.js);
-   Saturday shows the five-city roundup entry. Sunday is left to
-   the Best Look hero mode below. A city without an entry yet
-   falls back to the most recently posted city (wtLatestPostedCity);
-   the static (roundup) hero only shows when no city has posted
-   yet this week. */
+   Weekdays show that day's city hero from WT_HEROES (data.js).
+   Saturday shows the five-city roundup entry ONLY once the roundup
+   has actually posted; before that it shows the latest posted city
+   (Friday's Tokyo), mirroring wtTodayPanel — the roundup entry is
+   still last week's until the Saturday roundup posts, and showing
+   it on Saturday morning would present stale Week 1 as this week.
+   Sunday is left to the Best Look hero mode below. A city without
+   an entry yet falls back to the most recently posted city
+   (wtLatestPostedCity); the static (roundup) hero only shows when
+   no city has posted yet this week. */
 function applyHeroRotation(){
   const heroes = WT_HEROES;
   if(!heroes) return;
@@ -503,7 +507,7 @@ function applyHeroRotation(){
   if(dow === "Sun") return;
   let key;
   if(dow === "Sat"){
-    key = "roundup";
+    key = wtSaturdayPosted() ? "roundup" : wtLatestPostedCity("tokyo");
   } else {
     const today = { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" }[dow];
     key = wtLatestPostedCity(today);
