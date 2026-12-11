@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive — Walkway Trends</title>
+<meta name="description" content="Past weeks of Walkway Trends by date — pick a day to see that day's This Week's Count and AI Trend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.png">
+<style>
+/* ---------- archive calendar (monochrome, same as the top page) ---------- */
+.cal-nav{display:flex;align-items:center;gap:12px;margin-top:16px}
+.cal-nav h3{font-family:var(--serif);font-size:22px;font-weight:800;min-width:190px;text-align:center}
+.cal-btn{background:#fff;color:#000;border:1.5px solid #000;border-radius:999px;font-weight:700;font-size:13px;padding:7px 14px;cursor:pointer}
+.cal-btn:hover{background:#000;color:#fff}
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.cal-head span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px}
+.cal-cell{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 4px 6px;cursor:pointer;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--sans)}
+.cal-cell:hover{border-color:#000}
+.cal-cell .cal-num{font-family:var(--serif);font-size:18px;font-weight:800;line-height:1}
+.cal-cell .cal-tag{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.cal-cell.has-data{background:#f6f6f4;border-color:#000}
+.cal-cell.has-data .cal-tag{color:#000}
+.cal-cell.today{outline:2px solid var(--orange);outline-offset:-2px}
+.cal-cell.selected{background:#000;color:#fff;border-color:#000}
+.cal-cell.selected .cal-tag{color:#fff}
+.cal-cell.cal-blank{border-color:transparent;background:transparent;cursor:default}
+.cal-cell.locked{opacity:.45;cursor:default}
+.cal-cell.locked:hover{border-color:var(--line)}
+.cal-cell:disabled{cursor:default}
+.cal-btn:disabled{opacity:.45;cursor:default}
+.cal-btn:disabled:hover{background:#fff;color:#000}
+#archive-day-head{font-family:var(--serif);font-size:clamp(24px,4vw,34px);font-weight:800;margin-top:26px}
+.empty-note{display:none;font-size:14px;color:var(--grey);margin-top:12px}
+.empty-note.show{display:block}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <img class="logo-icon" src="assets/icon.png" alt="Walkway Trends" width="40" height="40">
+      <span><span class="logo-name">Walkway Trends</span><br><span class="logo-tag">Not the runway. The walkway.</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html#looks">Looks</a>
+      <a href="index.html#count">This Week's Count</a>
+      <a href="index.html#ai-trend">AI Trend</a>
+      <a href="compare.html">Compare</a>
+      <a href="method.html">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block">
+    <div class="sec-head"><h2>Archive</h2><span class="sub">Past weeks, by date</span></div>
+    <p class="sec-note">Pick a date to see that day&rsquo;s This Week&rsquo;s Count and AI Trend. One city a day — Monday New York, Tuesday London, Wednesday Seoul, Thursday Paris, Friday Tokyo. Saturday is the 5-city roundup; Sunday is the Best Look.</p>
+    <div class="cal-nav">
+      <button type="button" class="cal-btn" id="archive-cal-prev" aria-label="Previous month">&larr; Prev month</button>
+      <h3 id="archive-cal-label"></h3>
+      <button type="button" class="cal-btn" id="archive-cal-next" aria-label="Next month">Next month &rarr;</button>
+    </div>
+    <div id="archive-cal"></div>
+  </section>
+
+  <section class="block">
+    <h2 id="archive-day-head"></h2>
+    <div id="archive-day"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Walkway Trends</h4>
+        <p>Real street style, counted every week.<br>Not the runway. The walkway.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="foot-links">
+          <li><a href="index.html#looks">Latest Looks</a></li>
+          <li><a href="index.html#count">This Week's Count</a></li>
+          <li><a href="index.html#ai-trend">AI Trend</a></li>
+          <li><a href="archive.html">Archive</a></li>
+          <li><a href="compare.html">Compare Cities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul class="foot-links">
+          <li><a href="https://www.instagram.com/walkwaytrends/">Instagram — @walkwaytrends</a></li>
+          <li><a href="https://www.tiktok.com/@walkwaytrends">TikTok — @walkwaytrends</a></li>
+          <li><a href="https://www.youtube.com/@WalkwayTrends">YouTube — @WalkwayTrends</a></li>
+          <li><a href="https://x.com/walkwaytrends">X — @walkwaytrends</a></li>
+          <li><a href="https://www.pinterest.com/walkway_trends">Pinterest — @walkway_trends</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Walkway Trends · walkwaytrends.com</span>
+      <span><a href="about.html">About</a> · <a href="method.html">Method</a> · <a href="contact.html">Contact / Takedown</a> · <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/archive-data.js"></script>
+<script src="assets/archive.js"></script>
+</body>
+</html>

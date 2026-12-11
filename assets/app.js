@@ -420,13 +420,37 @@ function wtLatestPostedCity(today){
   }
   return null;
 }
+/* Saturday roundup posted check: the All Cities panel in data.js is
+   generated from the latest week whose All-Cities status is posted
+   (Week 1 until the Saturday roundup posts). It is current only when
+   its total (from the panel's nLine, e.g. "n = 398 ...") equals the
+   sum of the five cities' current-week n values in WT_CITIES.
+   Data-driven, never time-based: the Saturday roundup is not assumed
+   to have posted at 18:30. */
+function wtSaturdayPosted(){
+  if(typeof WT_COUNT_PANELS === "undefined" || !WT_COUNT_PANELS || !WT_COUNT_PANELS.all) return false;
+  if(typeof WT_CITIES === "undefined" || !WT_CITIES || !WT_CITIES.length) return false;
+  const m = /n\s*=\s*(\d+)/.exec(WT_COUNT_PANELS.all.nLine || "");
+  if(!m) return false;
+  const allN = parseInt(m[1], 10);
+  let sum = 0;
+  for(let i = 0; i < WT_CITIES.length; i++) sum += (WT_CITIES[i].n || 0);
+  return allN === sum;
+}
 /* Count default tab: "today" resolves to the day's city in Japan
    time (Mon New York · Tue London · Wed Seoul · Thu Paris · Fri
-   Tokyo); weekends resolve to All Cities. When today's city has not
-   posted yet this week, falls back to the most recent posted city. */
+   Tokyo); Sunday resolves to All Cities. Saturday resolves to All
+   Cities only once the Saturday roundup has posted; before that it
+   falls back to the most recent posted city (Friday's Tokyo). When
+   today's city has not posted yet this week, falls back to the most
+   recent posted city. */
 function wtTodayPanel(){
   const dow = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
   const today = { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" }[dow];
+  if(dow === "Sat"){
+    if(wtSaturdayPosted()) return "all";
+    return wtLatestPostedCity("tokyo") || "all";
+  }
   if(!today) return "all";
   return wtLatestPostedCity(today) || "all";
 }
@@ -469,7 +493,9 @@ function renderCount(){
    Weekdays show that day's city hero from WT_HEROES (data.js);
    Saturday shows the five-city roundup entry. Sunday is left to
    the Best Look hero mode below. A city without an entry yet
-   keeps the static (roundup) hero until its own update day. */
+   falls back to the most recently posted city (wtLatestPostedCity);
+   the static (roundup) hero only shows when no city has posted
+   yet this week. */
 function applyHeroRotation(){
   const heroes = WT_HEROES;
   if(!heroes) return;
