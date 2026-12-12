@@ -2,8 +2,8 @@
    Generated from files/canonical-data.json by files/generate-site-data.py.
    Counts + AI trend metadata only — no photo embeds in the archive.
    Panels use wtCat / WT_PAL from assets/data.js (loaded first on
-   archive.html). Week 2 has no 5-city AI pair yet — it is made at
-   Saturday's roundup, so week 2's `all` AI slot is null until then. */
+   archive.html). A week's `all` AI slot is null until that Saturday's
+   roundup posts, and filled from then on. */
 "use strict";
 
 /* Walkway Trends — archive panels, Week 1 (Nov 28 – Dec 5, 2026)
@@ -319,7 +319,7 @@ const WT_ARCHIVE_W1_ALL = {
 
 /* Walkway Trends — archive data, Week 2 (2026-W50 week)
    Generated from files/canonical-data.json. Week 2 covers Dec 1 – 12, 2026; each city counted its own window inside it (New York Dec 6 – 12, 2026, London Dec 1 – 7, 2026, Seoul Dec 1 – 7, 2026, Paris Dec 1 – 8, 2026, Tokyo Dec 3 – 9, 2026).
-   Week 2 has no 5-city AI pair yet — it is made at Saturday's roundup, so this week's `all` AI slot is null until then. */
+   Week 2 has its 5-city AI pair from Saturday's roundup. */
 "use strict";
 
 
@@ -934,6 +934,18 @@ const WT_ARCHIVE_AI = {
         copy:"Built from Tokyo men's verified elements: a black leather jacket — all four recorded are black leather — over black wide-leg trousers, the No. 1 headline at 25%, with a black knit sweater and sunglasses at 30%. The jacket-and-wide-trousers pairing is a composite of the two lead elements, not an observed single look.",
         chips:["Leather jacket · Black","Wide-leg trousers · Black","Knit sweater · Black","Sunglasses"]
       }
+    },
+    all: {
+      women: {
+        title:"Black wool-look long coat × blue wide jeans × shoulder bag × sunglasses",
+        copy:"Built from the week's verified elements: a black wool-look long coat over blue wide jeans — jeans are the No. 1 item at 95 of 398 looks (24%), long coats second at 93 — with a black shoulder bag and sunglasses. Long coats lead women's layers in London (61%) and New York (29%). Blue, not black, jeans: black jeans contradict this week's counts.",
+        chips:["Long coat · Black","Blue wide jeans","Shoulder bag","Sunglasses"]
+      },
+      men: {
+        title:"Black wool-look long coat × black wide-leg trousers × sunglasses",
+        copy:"Built from the week's verified elements: a black wool-look long coat over black wide-leg trousers — wide bottoms run through all five cities at 143 of 398 looks (36%) — with sunglasses. Long coats lead men's layers in Paris (50%) and London (25%), and black is the No. 1 colour in every city at 233 of 398 looks (58%).",
+        chips:["Long coat · Black","Wide-leg trousers · Black","Sunglasses"]
+      }
     }
   }
 };
@@ -962,7 +974,7 @@ const WT_ARCHIVE = {
       ai: {
         newyork: WT_ARCHIVE_AI.w2.newyork, london: WT_ARCHIVE_AI.w2.london,
         seoul: WT_ARCHIVE_AI.w2.seoul, paris: WT_ARCHIVE_AI.w2.paris,
-        tokyo: WT_ARCHIVE_AI.w2.tokyo, all: null
+        tokyo: WT_ARCHIVE_AI.w2.tokyo, all: WT_ARCHIVE_AI.w2.all
       },
       aiKeys: {
         newyork: { women:"ny-women", men:"ny-men" },
@@ -970,7 +982,7 @@ const WT_ARCHIVE = {
         seoul: { women:"seoul-women", men:"seoul-men" },
         paris: { women:"paris-women", men:"paris-men" },
         tokyo: { women:"tokyo-women", men:"tokyo-men" },
-        all: { women:null, men:null }
+        all: { women:"saturday-women", men:"saturday-men" }
       }
     }
   }

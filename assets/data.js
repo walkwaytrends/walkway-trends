@@ -51,48 +51,55 @@ function wtCat(id, rows, foot){
 
 const WT_COUNT_PANELS = {
   all: {
-    heroNum:"145",
-    heroLabel:"Wide & baggy bottoms — the one silhouette shared by all five cities",
-    nLine:"n = 364 · Tokyo 65 · Paris 86 · London 81 · New York 52 · Seoul 80",
-    intro:"Read at item level, the shared story splits: long coats lead in four cities — London, Paris, New York, Tokyo — but not Seoul, where puffers and fleece take over. Black is No. 1 everywhere, but the story is the depth, not the rank: saturated in Seoul (85%), contested in New York and London (36% each).",
+    heroNum:"398",
+    heroLabel:"Black is No. 1 in all five cities — long coats lead in three, wide bottoms run through all five",
+    nLine:"n = 398 · New York 177 · London 53 · Seoul 72 · Paris 46 · Tokyo 50",
+    intro:"Jeans (95) and long coats (93) run nearly tied at the top of Week 2, with wide-leg trousers (76) third. Black is the No. 1 colour in all five cities — 233 summed main-colour records — and plain beats print everywhere (233 of 398 looks). The shared story splits by city: long coats lead New York, London and Paris, while Seoul and Tokyo go without them (4 and 2 looks).",
     groups:[{ label:"", base:"", cats:[
       wtCat("items", [
-        { name:"Jeans", count:57, pct:15.7 },
-      ], "Bags aren't ranked as an item this week — bag types weren't recorded, so all 118 carried bags are type-unknown. The carry rate is a contrast only: Paris women 60% · New York 46% · London 45% · Tokyo 32% · Seoul 18%."),
+        { name:"Jeans", count:95, pct:23.9, note:"The No. 1 item — New York women lead at 38%; London has no jeans row in its panel" },
+        { name:"Long coats", count:93, pct:23.4, note:"Lead in New York (48), London (25) and Paris (14); Seoul 4 and Tokyo 2" },
+        { name:"Wide-Leg Trousers", count:76, pct:19.1, note:"Subtype sum — New York 47 · Seoul 12 · Tokyo 11 · Paris 6; London subtypes not recorded" },
+        { name:"Leather jackets", count:31, pct:7.8, note:"New York 18 · Seoul 5 · Tokyo 5 · London 2 · Paris 1" },
+        { name:"Knit sweaters", count:24, pct:6, note:"Paris 11 · Tokyo 7 · Seoul 6" },
+        { name:"Puffer jackets", count:12, pct:3, note:"Seoul 9 · Paris 3 — the short technical outer" },
+        { name:"Cardigans", count:12, pct:3, note:"Tokyo 9 · Seoul 3" },
+        { name:"Long skirts", count:5, pct:1.3, note:"Tokyo's leading skirt subtype; skirt subtypes were not recorded in the other cities, so this is a Tokyo-only count" },
+      ], "Bare 'Trousers' and bare 'Skirt' are not used as row names — subtypes are shown instead. The trousers family totals 122 where recorded (New York 75 · Seoul 19 · Tokyo 16 · Paris men 12), but the family name is not a headline."),
       wtCat("colour", [
-        { name:"Black", count:178, pct:48.9, note:"No.1 in every city — a staple; the depth differs", sw:"#0B0B0C" },
-        { name:"Brown / Beige / Camel", count:105, pct:28.8, shades:WT_PAL.brownGroup },
-        { name:"White / Cream", count:105, pct:28.8, shades:WT_PAL.whiteGroup },
-        { name:"Blue", count:84, pct:23.1, shades:WT_PAL.blueGroup },
-        { name:"Grey", count:55, pct:15.1, shades:WT_PAL.greyGroup },
-      ]),
+        { name:"Black", count:233, pct:58.5, note:"No. 1 in every city — summed main-colour records, not looks (see foot)", sw:"#0B0B0C" },
+        { name:"Denim Blue", count:45, pct:11.3, sw:"#4A6FA5" },
+        { name:"Cream", count:24, pct:6, sw:"#F5EEDD" },
+        { name:"Brown", count:22, pct:5.5, sw:"#6F4E37", note:"New York outer main colour only — other cities' brown shades are split and not summed here" },
+        { name:"White", count:21, pct:5.3, sw:"#FFFFFF" },
+      ], "Colour counts sum each city's panel rows on different bases — New York counts outer and bottoms separately, London counts outer only, Seoul / Paris / Tokyo count all-parts main-colour records — so the Black total (233) is a sum of records, shown as a share of 398 looks for scale only."),
       wtCat("silhouette", [
-        { name:"Wide / Baggy bottom", count:145, pct:39.8, note:"Top silhouette in every city" },
-        { name:"Oversized top", count:76, pct:20.9 },
-        { name:"Long", count:66, pct:18.1 },
-      ]),
+        { name:"Wide bottoms", count:143, pct:35.9, note:"The one silhouette direction in all five cities" },
+        { name:"Straight bottoms", count:42, pct:10.6 },
+        { name:"Oversized", count:26, pct:6.5, note:"Seoul, Paris and Tokyo only — not recorded in the New York or London panels" },
+        { name:"Long", count:15, pct:3.8, note:"Seoul, Paris and Tokyo only" },
+      ], "Wide bottoms sums the 'Wide bottoms', 'Wide' and 'Wide / Loose bottoms' rows of the city panels."),
       wtCat("material", [
-        { name:"Denim", count:63, pct:17.3 },
-        { name:"Knit", count:57, pct:15.7 },
-        { name:"Leather", count:48, pct:13.2, note:"Top material in Tokyo & New York — different items" },
-        { name:"Fur / Faux fur", count:37, pct:10.2, note:"A top material in four cities" },
-      ]),
+        { name:"Leather", count:57, pct:14.3, note:"New York counts leather-type outer material" },
+        { name:"Denim", count:39, pct:9.8, note:"Seoul, Paris and Tokyo only — not recorded in the New York or London panels" },
+        { name:"Knit", count:37, pct:9.3, note:"Seoul, Paris and Tokyo only" },
+        { name:"Fur", count:32, pct:8, note:"New York, London, Paris and Tokyo — weak in Seoul" },
+        { name:"Wool", count:21, pct:5.3, note:"Includes wool-look (Paris, Tokyo)" },
+      ], "Counted by look, by appearance. Material rows were not recorded for every city, so each total covers only the cities listed in its note."),
       wtCat("pattern", [
-        { name:"Plain", count:209, pct:57.4, note:"Solid beats print in every city" },
-        { name:"Graphic / Print", count:19, pct:5.2 },
-        { name:"Check", count:15, pct:4.1, note:"Highest in Paris men — 29%" },
-        { name:"Stripe", count:11, pct:3 },
-      ]),
+        { name:"Plain", count:233, pct:58.5, note:"Solid beats print in every city" },
+        { name:"Check", count:25, pct:6.3, note:"Includes New York men's check 6, recorded inside its Patterned row" },
+        { name:"Stripe", count:20, pct:5, note:"Includes New York men's stripe 7, recorded inside its Patterned row" },
+        { name:"Graphic / Print", count:10, pct:2.5 },
+      ], "London pattern rows were recorded for 3 looks only, so London contributes 1 check to the totals above."),
       wtCat("details", [
-        { name:"Sunglasses", count:70, pct:19.2 },
-        { name:"Scarf", count:25, pct:6.9 },
-        { name:"Hat — type not recorded", count:25, pct:6.9, note:"Week-1 records kept these as cap / hat without a type split" },
-        { name:"Baseball cap", count:22, pct:6 },
-        { name:"Gloves", count:19, pct:5.2 },
-        { name:"Beanie", count:11, pct:3 },
-      ]),
+        { name:"Shoulder bags", count:97, pct:24.4, note:"The most-read bag type in every city that recorded one" },
+        { name:"Sunglasses", count:91, pct:22.9 },
+        { name:"Baseball caps", count:36, pct:9, note:"Includes caps recorded inside New York women's and London men's Hats rows" },
+        { name:"Beanies", count:19, pct:4.8 },
+      ], "Bag types were recorded for only part of each city's looks — no carry rate is calculated."),
     ]}],
-    foot:"All Cities totals add up the counts in the five city views; each % is the share of all 364 looks. Colours were counted by family this week and are shown with dictionary swatches — shade-level recording (Navy, Cobalt, Indigo, Denim Blue…) starts next week."
+    foot:"Week 2 totals (Dec 1 – 12, 2026; each city counted its own window): each count sums the five city panels; each % is the share of all 398 looks. Where a city panel did not record a row (e.g. London jeans, New York knit), that city contributes 0 to the sum. No week-on-week figures: last week's base was defined differently."
   },
   newyork: {
     heroNum:"177",
@@ -642,13 +649,13 @@ const WT_HEROES = {
     capNote:"Built from Tokyo's counted elements this week."
   },
   roundup: {
-    kicker:"This Week · Nov 28 – Dec 5, 2026",
-    title:"Wide, baggy bottoms — the one silhouette in all five cities.",
-    lede:"364 street looks counted this week across five cities. Long coats lead in four of them — Seoul goes technical instead.",
-    stats:[["364","Looks counted (n)"],["100","Looks shown"],["145","Wide & baggy bottoms"]],
-    imgKey:"women",
-    imgAlt:"AI-generated trend look: a woman in a black long coat and wide-leg trousers with a shoulder bag crossing a street",
-    capTitle:"Black long coat × wide-leg trousers × shoulder bag",
+    kicker:"This Week · Dec 1 – 12, 2026",
+    title:"Black is No. 1 in all five cities — long coats lead in three, wide bottoms run through all five.",
+    lede:"398 street looks counted this week across five cities. Jeans and long coats run nearly tied at the top — and black is No. 1 in every city.",
+    stats:[["398","Looks counted (n)"],["100","Looks shown"],["233","Black — No. 1 in all 5"]],
+    imgKey:"saturday-women",
+    imgAlt:"AI-generated trend look: a woman in a black long coat and blue wide jeans with a black shoulder bag and sunglasses crossing a street",
+    capTitle:"Black wool-look long coat × blue wide jeans × shoulder bag × sunglasses",
     capNote:"Built from the elements counted this week."
   },
 };
@@ -656,21 +663,25 @@ const WT_HEROES = {
 /* Shared across the five cities — this week's cross-city findings.
    No week-on-week change: there is no previous counted week yet. */
 const WT_SHARED = [
-  ["Wide / baggy bottoms", "In all 5 cities — 145 of 364 looks (40%)"],
-  ["Long coats", "Lead in 4 of 5 cities — not Seoul"],
-  ["Black", "No. 1 colour in every city — 178 looks (49%)"],
-  ["Fur / faux fur", "A top material in 4 cities"],
-  ["Plain patterns", "Dominate everywhere — 209 looks (57%)"],
+  ["Jeans", "No. 1 item — 95 of 398 looks (24%)"],
+  ["Long coats", "Lead in 3 of 5 cities — rare in Seoul & Tokyo"],
+  ["Wide-leg trousers", "Third at 76 of 398 looks (19%) — wide bottoms run through all five"],
+  ["Black", "No. 1 colour in every city — 233 looks (58%)"],
+  ["Plain patterns", "Dominate everywhere — 233 of 398 looks (58%)"],
 ];
 const WT_FLOW = "Flow — Paris → New York → London · Seoul → Tokyo";
 
 /* AI TREND cards — elements verified in the final count (pro analysis §6).
    Like counts start at 0; shared counts come from the likes API. */
 const WT_AI = [
-  { gender:"Women", imgKey:"women", title:"Black long coat × wide-leg trousers × shoulder bag",
-    copy:"Built from the week's verified elements: long coats lead women's layers in London (67%), New York (60%) and Paris (40%), black is No. 1 in every city, and the bag is a shoulder bag — the most-read bag type in this week's posts.", likes:0,
-    chips:["Long coat · black","Wide-leg trousers","Shoulder bag"] },
-  { gender:"Men", imgKey:"men", title:"Camel / brown long wool coat × wide trousers",
-    copy:"A camel-brown long wool coat over wide trousers, with leather shoes and a scarf — Paris men's tailoring (long overcoat 36%, leather shoes 45%, scarf 25%) meets London's long coats (43%) and trousers (58%).", likes:0,
-    chips:["Long wool coat · camel / brown","Wide trousers","Leather shoes","Scarf"] },
+  { gender:"Women", imgKey:"saturday-women", title:"Black wool-look long coat × blue wide jeans × shoulder bag × sunglasses",
+    copy:"Built from the week's verified elements: a black wool-look long coat over blue wide jeans — jeans are the No. 1 item at 95 of 398 looks (24%), long coats second at 93 — with a black shoulder bag and sunglasses. Long coats lead women's layers in London (61%) and New York (29%). Blue, not black, jeans: black jeans contradict this week's counts.", likes:0,
+    chips:["Long coat · Black","Blue wide jeans","Shoulder bag","Sunglasses"] },
+  { gender:"Men", imgKey:"saturday-men", title:"Black wool-look long coat × black wide-leg trousers × sunglasses",
+    copy:"Built from the week's verified elements: a black wool-look long coat over black wide-leg trousers — wide bottoms run through all five cities at 143 of 398 looks (36%) — with sunglasses. Long coats lead men's layers in Paris (50%) and London (25%), and black is the No. 1 colour in every city at 233 of 398 looks (58%).", likes:0,
+    chips:["Long coat · Black","Wide-leg trousers · Black","Sunglasses"] },
 ];
+
+/* WT_SITE_CONFIG: Sunday Best Look (C-054). data.js loads
+   after the inline config in index.html, so this wins. */
+window.WT_SITE_CONFIG = { heroMode: "auto" };
