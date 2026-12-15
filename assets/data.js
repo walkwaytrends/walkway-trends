@@ -11,7 +11,7 @@ const WT_WEEK = "Dec 14 – 20, 2026";
 const WT_CITIES = [
   { id:"newyork", name:"New York", day:"Monday",   n:62, accounts:["@watchingnewyork","@ootd"],
     areas:["SoHo","Bushwick","Williamsburg","Lower East Side","Chelsea"] },
-  { id:"london",  name:"London",   day:"Tuesday",  n:53, accounts:["@uniformdisplay","@the___gloss"],
+  { id:"london",  name:"London",   day:"Tuesday",  n:90, accounts:["@uniformdisplay","@the___gloss"],
     areas:["Shoreditch","Soho","Camden","Notting Hill","Dalston"] },
   { id:"seoul",   name:"Seoul",    day:"Wednesday", n:72, accounts:["@jaggadatv","@howmuch_official"],
     areas:["Seongsu","Hannam","Hongdae","Apgujeong","Mangwon"] },
@@ -201,76 +201,101 @@ const WT_COUNT_PANELS = {
     foot:"New York — week of Dec 6 – 12, 2026, counted in full from all 62 looks in the source posts. Colours are all main colours combined across garment areas, share of main-colour records (Women 164 / Men 84). Material is counted by look, by appearance. No week-on-week figures: last week's base was defined differently."
   },
   london: {
-    heroNum:"53",
-    heroLabel:"Long coats lead both genders — 61% of women's looks, 25% of men's",
-    nLine:"n = 53 · Women 33 · Men 20",
-    intro:"London is the long-coat week: women run on long coats (61%) over black trousers or denim, with shoulder bags as the detail; men follow with long coats (25%) but on thin evidence — only 9 of 20 outer colours were recorded. Fur (18% of women's looks) is the second outer story.",
+    heroNum:"90",
+    heroLabel:"Black × Long Coats 37% leads women — Black × Knit Sweaters 37% leads men",
+    nLine:"n = 90 · Women 60 · Men 30",
+    intro:"Long coats are the No. 1 item for women at 37%, over wide-leg trousers at 30%; knit sweaters lead men at 37%, with straight bottoms ahead of wide. Black is the No. 1 colour for both genders (23% of women's colour records, 33% of men's), followed by chocolate. Shoulder bags sit at 35% of women's looks; hats at 33% of men's.",
     groups:[
-      { label:"Women", base:"n = 33 looks", cats:[
+      { label:"Women", base:"n = 60 looks", cats:[
         wtCat("items", [
-          { name:"Long coats", count:20, pct:60.6, note:"The No. 1 item — fur-trim, puffer and floral variations included" },
-          { name:"Duffle coats", count:3, pct:9.1 },
-          { name:"Fur coats", count:3, pct:9.1 },
-          { name:"Leather jackets", count:2, pct:6.1 },
+          { name:"Long Coats", count:22, pct:36.7, note:"The No. 1 item — 17 of 22 are wool-look" },
+          { name:"Wide-Leg Trousers", count:18, pct:30, note:"Of the trousers family of 25; 18 are wide-leg" },
+          { name:"Knit Sweater", count:16, pct:26.7, note:"Including 7 turtlenecks; top type unknown for 23 looks" },
+          { name:"Ballet Flats", count:12, pct:20 },
+          { name:"High-Cut Boots", count:12, pct:20 },
+          { name:"Jeans", count:11, pct:18.3, note:"Straight 5 · wide 4 · flare 2" },
+          { name:"Maxi Skirts", count:7, pct:11.7, note:"Skirts split maxi 7 · mini 5 · pleated 2" },
         ]),
-        { id:"colour", title:"Colour", note:"Palette · shade-level — outer main colour, share of looks", rows:[
-          { name:"Black", count:9, pct:27.3, sw:"#0B0B0C", note:"The No. 1 outer colour" },
-          { name:"Cream", count:6, pct:18.2, sw:"#F5EEDD" },
-          { name:"Camel", count:5, pct:15.2, sw:"#C19A6B" },
-          { name:"Brown (shade unknown)", count:5, pct:15.2, sw:"#6F4E37", note:"Listed separately — never a headline" },
-          { name:"Dark Brown", count:3, pct:9.1, sw:"#3B2416" }
-        ], foot:"" },
+        { id:"colour", title:"Colour", note:"Palette · shade-level — all parts combined, share of main-colour records (Women 240 / Men 120)", rows:[
+          { name:"Black", count:55, pct:22.9, sw:"#0B0B0C" },
+          { name:"White", count:19, pct:7.9, sw:"#FFFFFF" },
+          { name:"Chocolate", count:17, pct:7.1, sw:"#3B2416" },
+          { name:"Red", count:12, pct:5, sw:"#A6192E" },
+          { name:"Denim Blue", count:10, pct:4.2, sw:"#4A6FA5" },
+          { name:"Multicolour", count:26, pct:10.8 },
+          { name:"Colour unknown", count:26, pct:10.8 }
+        ], foot:"Multicolour records (26 of 240) and unknown-colour records (26 of 240) are listed separately and never used as a headline. 12 records are no-layer (NONE)." },
         wtCat("silhouette", [
-          { name:"Wide bottoms", count:8, pct:24.2 },
-        ], "Only wide bottoms were recorded; the other 25 looks have no silhouette record."),
-        wtCat("material", [
-          { name:"Fur", count:6, pct:18.2 },
-          { name:"Leather", count:2, pct:6.1 },
-          { name:"Tweed", count:1, pct:3 },
-          { name:"Velvet", count:1, pct:3 },
-        ], "Recorded for 10 of 33 looks only — the ranking is among recorded looks."),
-        wtCat("pattern", [
-          { name:"Floral", count:1, pct:3 },
-          { name:"Check", count:1, pct:3 },
-          { name:"Black-white scarf", count:1, pct:3 },
-        ], "Recorded for 3 of 33 looks only — 'plain dominates' is not claimed."),
-        wtCat("details", [
-          { name:"Shoulder bags", count:15, pct:45.5, note:"83% of the 18 bag-carrying looks" },
-          { name:"Hats", count:5, pct:15.2, note:"Berets 4 · wide-brim 1" },
-          { name:"Sunglasses", count:4, pct:12.1 },
+          { name:"Long", count:31, pct:51.7, note:"Silhouette tags; multiple tags per look" },
+          { name:"Wide", count:27, pct:45 },
+          { name:"Oversized", count:26, pct:43.3 },
         ]),
+        wtCat("material", [
+          { name:"Wool-look", count:23, pct:38.3, note:"Outer main material" },
+          { name:"Knit", count:18, pct:30, note:"Tops material; unknown for 30 looks" },
+          { name:"Denim", count:12, pct:20, note:"Bottom material; unknown for 40 looks" },
+          { name:"Leather", count:8, pct:13.3, note:"Outer main material" },
+          { name:"Fur", count:6, pct:10, note:"Outer main material; real/faux not distinguished" },
+        ], "Counted by look, by appearance. Wool-look, leather and fur are outer main materials; knit is tops material; denim is bottom material."),
+        wtCat("pattern", [
+          { name:"Plain", count:35, pct:58.3 },
+          { name:"Patterned", count:24, pct:40, note:"Stripe 8 · graphic 6 · floral 3 · glen check 3" },
+          { name:"Check (type unknown)", count:1, pct:1.7 },
+        ]),
+        wtCat("details", [
+          { name:"Sunglasses", count:29, pct:48.3, note:"One source post supplies 24 of 60 looks — read with care" },
+          { name:"Shoulder bags", count:21, pct:35 },
+          { name:"Tote bags", count:11, pct:18.3 },
+          { name:"Hats", count:8, pct:13.3, note:"Baseball caps 3 · beanies 2 · beret 1 · type unknown 2" },
+        ], "Bag type is unknown for 13 of 60 looks, so bag shares are a floor. Sunglasses are concentrated in one source post."),
       ]},
-      { label:"Men", base:"n = 20 looks", cats:[
+      { label:"Men", base:"n = 30 looks", cats:[
         wtCat("items", [
-          { name:"Long coats", count:5, pct:25, note:"The No. 1 item family — long coats 3 + overcoats 2" },
-          { name:"Duffle coats", count:3, pct:15 },
-        ], "All other items appear once each."),
-        { id:"colour", title:"Colour", note:"Palette · shade-level — outer main colour, share of looks", rows:[
-          { name:"Black", count:2, pct:10, sw:"#0B0B0C", note:"The No. 1 recorded outer colour — one look ahead of the next" },
-          { name:"Olive", count:1, pct:5 },
-          { name:"Cream", count:1, pct:5, sw:"#F5EEDD" },
-          { name:"Dark Brown", count:1, pct:5, sw:"#3B2416" },
-          { name:"Tan", count:1, pct:5, sw:"#D2B48C" },
-          { name:"Camel", count:1, pct:5, sw:"#C19A6B" }
-        ], foot:"Recorded for 9 of 20 looks only; 11 looks (55%) are unrecorded." },
-        wtCat("silhouette", [
-          { name:"Wide / Loose bottoms", count:3, pct:15 },
-        ], "No other silhouette was recorded."),
-        wtCat("material", [
-          { name:"Suede", count:2, pct:10 },
-          { name:"Leather", count:1, pct:5 },
-        ], "Recorded for 3 of 20 looks only — no ranking is made."),
-        wtCat("pattern", [
-          { name:"Pinstripe", count:2, pct:10 },
-          { name:"Black-white scarf", count:1, pct:5 },
-        ], "Recorded for 3 of 20 looks only."),
-        wtCat("details", [
-          { name:"Hats", count:4, pct:20, note:"Baseball caps 2 · fedora 1 · flat cap 1" },
-          { name:"Sunglasses", count:3, pct:15 },
+          { name:"Knit Sweater", count:11, pct:36.7, note:"The No. 1 item — including 6 turtlenecks; top type unknown for 10 looks" },
+          { name:"Jeans", count:10, pct:33.3, note:"Straight 7 · wide 3" },
+          { name:"Loafers", count:10, pct:33.3 },
+          { name:"Straight Trousers", count:10, pct:33.3, note:"Of the trousers family of 18; straight 10 · wide 7 · flare 1" },
+          { name:"Derby Shoes", count:9, pct:30 },
+          { name:"Long Coats", count:8, pct:26.7, note:"All 8 are wool-look" },
+          { name:"Leather Jackets", count:5, pct:16.7 },
         ]),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — all parts combined, share of main-colour records (Women 240 / Men 120)", rows:[
+          { name:"Black", count:39, pct:32.5, sw:"#0B0B0C" },
+          { name:"Chocolate", count:10, pct:8.3, sw:"#3B2416" },
+          { name:"Mid Grey", count:7, pct:5.8, sw:"#8A8D8F" },
+          { name:"Beige", count:6, pct:5, sw:"#E3D5C0" },
+          { name:"White", count:5, pct:4.2, sw:"#FFFFFF" },
+          { name:"Colour unknown", count:13, pct:10.8 },
+          { name:"Multicolour", count:1, pct:0.8 }
+        ], foot:"Unknown-colour records (13 of 120) and multicolour records (1 of 120) are listed separately and never used as a headline. 4 records are no-layer (NONE)." },
+        wtCat("silhouette", [
+          { name:"Straight bottoms", count:17, pct:56.7, note:"Bottom subtype basis" },
+          { name:"Wide bottoms", count:11, pct:36.7, note:"Bottom subtype basis" },
+          { name:"Wide", count:9, pct:30, note:"Silhouette tags; multiple tags per look" },
+          { name:"Long", count:8, pct:26.7 },
+          { name:"Baggy", count:5, pct:16.7 },
+          { name:"Tailored", count:5, pct:16.7 },
+        ]),
+        wtCat("material", [
+          { name:"Knit", count:12, pct:40, note:"Tops material; unknown for 10 looks" },
+          { name:"Denim", count:10, pct:33.3, note:"Bottom material; unknown for 19 looks" },
+          { name:"Wool-look", count:9, pct:30, note:"Outer main material" },
+          { name:"Leather", count:4, pct:13.3, note:"Outer main material" },
+        ], "Counted by look, by appearance. Wool-look and leather are outer main materials; knit is tops material; denim is bottom material."),
+        wtCat("pattern", [
+          { name:"Plain", count:17, pct:56.7, note:"Plain only" },
+          { name:"Patterned", count:13, pct:43.3, note:"Graphic 3 · glen check, tartan, paisley, dot, stripe and camouflage 1 each" },
+          { name:"Check (type unknown)", count:4, pct:13.3 },
+        ]),
+        wtCat("details", [
+          { name:"Hats", count:10, pct:33.3, note:"Baseball caps 4 · beanies 3 · casquettes 2 · flat cap 1" },
+          { name:"Sunglasses", count:5, pct:16.7 },
+          { name:"Glasses", count:5, pct:16.7 },
+          { name:"Top-handle bags", count:4, pct:13.3 },
+        ], "Bag type is unknown for 8 of 30 looks and 10 looks carry no bag, so bag shares are a floor."),
       ]},
     ],
-    foot:"London — week of Dec 1 – 7, 2026, counted in full from all 53 looks in the source posts (YouTube stills, Instagram embeds and the final patrol). Colours are outer main colours, share of looks. No week-on-week figures: last week's base was defined differently."
+    foot:"London — week of Dec 6 – 12, 2026, counted in full from all 90 looks in the source posts. Colours are all main colours combined across garment areas, share of main-colour records (Women 240 / Men 120). Material is counted by look, by appearance. No week-on-week figures: this week's source mix differs from last week's, so changes are reference only."
   },
   seoul: {
     heroNum:"72",
@@ -626,13 +651,13 @@ const WT_HEROES = {
     capNote:"Built from New York's counted elements this week."
   },
   london: {
-    kicker:"Tuesday · London · Dec 1 – 7, 2026",
-    title:"Long coats take London.",
-    lede:"53 street looks counted in London this week. Long coats lead for women (61%) and men (25%) alike — black is the No. 1 outer colour for women (27%), and shoulder bags sit at 45% of women's looks.",
-    stats:[["53","Looks counted (n)"],["20","Looks shown"],["61%","Long coats — women (20 of 33)"]],
+    kicker:"Tuesday · London · Dec 6 – 12, 2026",
+    title:"Long coats and knit sweaters take London.",
+    lede:"90 street looks counted in London this week. Long coats lead women at 37% and knit sweaters lead men at 37% — and Black is the No. 1 colour for both genders.",
+    stats:[["90","Looks counted (n)"],["20","Looks shown"],["37%","Long coats — women (22 of 60)"]],
     imgKey:"london-women",
-    imgAlt:"AI-generated trend look: a woman in a black fur-collar long coat and wide black trousers with a shoulder bag and sunglasses crossing a London street",
-    capTitle:"Black fur-collar long coat × wide black trousers × shoulder bag × sunglasses",
+    imgAlt:"AI-generated trend look: a woman in a black wool-look long coat and black wide-leg trousers with a shoulder bag and ballet flats crossing a London street",
+    capTitle:"Black wool-look long coat × black wide-leg trousers × shoulder bag × ballet flats",
     capNote:"Built from London's counted elements this week."
   },
   seoul: {
