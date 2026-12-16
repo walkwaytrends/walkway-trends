@@ -406,11 +406,13 @@ function panelHTML(id){
   if(p.foot) h += '<p class="count-foot">' + esc(p.foot) + '</p>';
   return h;
 }
-/* Most recent weekday city with a hero entry (i.e. posted this week).
-   Walks back from the given city through Mon newyork → Tue london →
-   Wed seoul → Thu paris → Fri tokyo. Returns null when none has an
-   entry yet (e.g. Friday morning before Tokyo's first post, when the
-   top page must still show Thursday's Paris, not the static roundup). */
+/* Most recent weekday city with a hero entry. Walks back from the
+   given city through Mon newyork → Tue london → Wed seoul → Thu
+   paris → Fri tokyo. FALLBACK ONLY (stale cached data.js without
+   WT_LATEST_PUBLISHED): a hero entry's existence does NOT mean the
+   city posted this week — an unposted city's entry is its previous
+   week, which is exactly how an unposted Wednesday Seoul (previous
+   week, n=72) once displaced the actually published London. */
 function wtLatestPostedCity(today){
   const order = ["newyork", "london", "seoul", "paris", "tokyo"];
   const idx = order.indexOf(today);
@@ -420,14 +422,27 @@ function wtLatestPostedCity(today){
   }
   return null;
 }
-/* Saturday roundup posted check: the All Cities panel in data.js is
-   generated from the latest week whose All-Cities status is posted
-   (Week 1 until the Saturday roundup posts). It is current only when
-   its total (from the panel's nLine, e.g. "n = 398 ...") equals the
-   sum of the five cities' current-week n values in WT_CITIES.
-   Data-driven, never time-based: the Saturday roundup is not assumed
-   to have posted at 18:30. */
+/* The actually published latest city (C-058), named by the generator
+   from canonical status.posted_at as WT_LATEST_PUBLISHED. The hero
+   and Count initial tab follow this, never the weekday or clock:
+   today's city appears only once its posting job has flipped
+   status.posted and regenerated data.js. Returns null when the
+   generated marker is absent (stale cache) or has no hero entry. */
+function wtLatestPublishedCity(){
+  if(typeof WT_LATEST_PUBLISHED === "undefined" || !WT_LATEST_PUBLISHED) return null;
+  const city = WT_LATEST_PUBLISHED.city;
+  if(typeof WT_HEROES !== "undefined" && WT_HEROES && WT_HEROES[city]) return city;
+  return null;
+}
+/* Saturday roundup posted check: WT_ROUNDUP.current (generated from
+   canonical status) is true only when the latest posted All-Cities
+   roundup belongs to the newest week with posted content — i.e. this
+   Saturday's summary has actually been reflected. Data-driven, never
+   time-based: the roundup is not assumed to have posted at 18:30.
+   The n-sum comparison below is a fallback for stale cached data.js
+   without WT_ROUNDUP. */
 function wtSaturdayPosted(){
+  if(typeof WT_ROUNDUP !== "undefined" && WT_ROUNDUP) return !!WT_ROUNDUP.current;
   if(typeof WT_COUNT_PANELS === "undefined" || !WT_COUNT_PANELS || !WT_COUNT_PANELS.all) return false;
   if(typeof WT_CITIES === "undefined" || !WT_CITIES || !WT_CITIES.length) return false;
   const m = /n\s*=\s*(\d+)/.exec(WT_COUNT_PANELS.all.nLine || "");
@@ -437,21 +452,19 @@ function wtSaturdayPosted(){
   for(let i = 0; i < WT_CITIES.length; i++) sum += (WT_CITIES[i].n || 0);
   return allN === sum;
 }
-/* Count default tab: "today" resolves to the day's city in Japan
-   time (Mon New York · Tue London · Wed Seoul · Thu Paris · Fri
-   Tokyo); Sunday resolves to All Cities. Saturday resolves to All
-   Cities only once the Saturday roundup has posted; before that it
-   falls back to the most recent posted city (Friday's Tokyo). When
-   today's city has not posted yet this week, falls back to the most
-   recent posted city. */
+/* Count default tab (C-058): weekdays show the actually published
+   latest city (WT_LATEST_PUBLISHED) — not today's weekday city,
+   which may not have posted yet. Sunday is All Cities. Saturday is
+   All Cities only once the Saturday roundup has actually posted;
+   before that it is the latest published city (Friday's Tokyo). The
+   weekday walk-back survives only as a stale-cache fallback. */
 function wtTodayPanel(){
   const dow = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
-  const today = { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" }[dow];
-  if(dow === "Sat"){
-    if(wtSaturdayPosted()) return "all";
-    return wtLatestPostedCity("tokyo") || "all";
-  }
-  if(!today) return "all";
+  if(dow === "Sun") return "all";
+  if(dow === "Sat" && wtSaturdayPosted()) return "all";
+  const latest = wtLatestPublishedCity();
+  if(latest) return latest;
+  const today = { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo", Sat:"tokyo" }[dow];
   return wtLatestPostedCity(today) || "all";
 }
 function renderCount(){
@@ -490,27 +503,28 @@ function renderCount(){
 }
 
 /* ---------- hero rotation (the day's face) ----------
-   Weekdays show that day's city hero from WT_HEROES (data.js).
-   Saturday shows the five-city roundup entry ONLY once the roundup
-   has actually posted; before that it shows the latest posted city
-   (Friday's Tokyo), mirroring wtTodayPanel — the roundup entry is
-   still last week's until the Saturday roundup posts, and showing
-   it on Saturday morning would present stale Week 1 as this week.
-   Sunday is left to the Best Look hero mode below. A city without
-   an entry yet falls back to the most recently posted city
-   (wtLatestPostedCity); the static (roundup) hero only shows when
-   no city has posted yet this week. */
+   Weekdays show the actually published latest city's hero (C-058,
+   WT_LATEST_PUBLISHED) — never today's weekday city before it has
+   posted; its hero entry would still be last week's. Saturday shows
+   the five-city roundup entry ONLY once the roundup has actually
+   posted; before that it shows the latest published city (Friday's
+   Tokyo), mirroring wtTodayPanel. Sunday is left to the Best Look
+   hero mode below. The weekday walk-back is a stale-cache fallback
+   only; the static (roundup) hero shows when nothing resolves. */
 function applyHeroRotation(){
   const heroes = WT_HEROES;
   if(!heroes) return;
   const dow = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", weekday: "short" }).format(new Date());
   if(dow === "Sun") return;
   let key;
-  if(dow === "Sat"){
-    key = wtSaturdayPosted() ? "roundup" : wtLatestPostedCity("tokyo");
+  if(dow === "Sat" && wtSaturdayPosted()){
+    key = "roundup";
   } else {
-    const today = { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo" }[dow];
-    key = wtLatestPostedCity(today);
+    key = wtLatestPublishedCity();
+    if(!key){
+      const today = { Mon:"newyork", Tue:"london", Wed:"seoul", Thu:"paris", Fri:"tokyo", Sat:"tokyo" }[dow];
+      key = wtLatestPostedCity(today);
+    }
   }
   const h = key && heroes[key];
   if(!h) return;

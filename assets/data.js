@@ -702,6 +702,12 @@ const WT_HEROES = {
   },
 };
 
+/* Latest actually published city + roundup currency (C-058).
+   Hero / Count initial tab follow these, never the weekday:
+   an unposted city's hero/panel above is its previous week. */
+const WT_LATEST_PUBLISHED = { city:"london", week:"2026-W51", postedAt:"2026-12-15T18:30:00+09:00" };
+const WT_ROUNDUP = { week:"2026-W50", postedAt:"2026-12-12T18:30:00+09:00", current:false };
+
 /* Shared across the five cities — this week's cross-city findings.
    No week-on-week change: there is no previous counted week yet. */
 const WT_SHARED = [
