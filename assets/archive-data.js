@@ -1500,7 +1500,7 @@ const WT_ARCHIVE_W3 = {
 
 /* Walkway Trends — archive data, Week 4 (2026-W52 week)
    Generated from files/canonical-data.json. Week 4 covers Dec 13 – 24, 2026; each city counted its own window inside it (New York Dec 13 – 19, 2026, London Dec 13 – 19, 2026, Seoul Dec 13 – 19, 2026, Paris Dec 13 – 19, 2026, Tokyo Dec 15 – 24, 2026).
-   Week 4 has no 5-city AI pair yet — it is made at Saturday's roundup, so this week's `all` AI slot is null until then. */
+   Week 4 has its 5-city AI pair from Saturday's roundup. */
 "use strict";
 
 
@@ -2472,6 +2472,18 @@ const WT_ARCHIVE_AI = {
         copy:"Built from Tokyo men's verified elements: wide-leg trousers are the No. 1 item at 46% (black in 8 of 19), wide-leg jeans sit at 24% and long coats at 12%. Black is the No. 1 colour at 49% of colour records.",
         chips:["Long coat · Charcoal","Knit sweater · Black","Wide-leg trousers · Black"]
       }
+    },
+    all: {
+      women: {
+        title:"Black long coat × cream knit sweater × black wide-leg trousers × black shoulder bag",
+        copy:"Built from the week's counted elements: a black long coat over a cream knit sweater and black wide-leg trousers, with a black shoulder bag. Wide-leg trousers are the No.1 item across the five cities at 116 of 374 looks (31.0%), knit sweaters second at 99 (26.5%) and long coats third at 94 (25.1%); black is the No.1 colour for women and men in every city (411 of 1,310 main-colour records), and cream appears in all five cities (34 of 648 women's records). Long coats are weaker in Seoul and Tokyo.",
+        chips:["Long coat · Black","Knit sweater · Cream","Wide-leg trousers · Black","Shoulder bag · Black"]
+      },
+      men: {
+        title:"Chocolate long coat × black knit sweater × black wide-leg trousers",
+        copy:"Built from the week's counted elements: a chocolate long coat over a black knit sweater and black wide-leg trousers. Wide-leg trousers lead men's items across the five cities at 72 of 189 looks (38.1%), ahead of long coats at 56 (29.6%) and knit sweaters at 41 (21.7%); black is the No.1 colour for men in every city (228 of 662 main-colour records), and chocolate appears for men in all five cities (47 records).",
+        chips:["Long coat · Chocolate","Knit sweater · Black","Wide-leg trousers · Black"]
+      }
     }
   }
 };
@@ -2536,7 +2548,7 @@ const WT_ARCHIVE = {
       ai: {
         newyork: WT_ARCHIVE_AI.w4.newyork, london: WT_ARCHIVE_AI.w4.london,
         seoul: WT_ARCHIVE_AI.w4.seoul, paris: WT_ARCHIVE_AI.w4.paris,
-        tokyo: WT_ARCHIVE_AI.w4.tokyo, all: null
+        tokyo: WT_ARCHIVE_AI.w4.tokyo, all: WT_ARCHIVE_AI.w4.all
       },
       aiKeys: {
         newyork: { women:"ny-women", men:"ny-men" },
