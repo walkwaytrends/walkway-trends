@@ -2252,7 +2252,7 @@ const WT_ARCHIVE_W4 = {
 };
 
 /* Walkway Trends — archive data, Week 5 (2026-W53 week)
-   Generated from files/canonical-data.json. Week 5 covers Dec 28, 2026 – Jan 3, 2027; each city counted its own window inside it (New York Dec 18 – 27, 2026, London Dec 19 – 28, 2026, Seoul Dec 20 – 29, 2026, Paris Dec 21 – 30, 2026).
+   Generated from files/canonical-data.json. Week 5 covers Dec 28, 2026 – Jan 3, 2027; each city counted its own window inside it (New York Dec 18 – 27, 2026, London Dec 19 – 28, 2026, Seoul Dec 20 – 29, 2026, Paris Dec 21 – 30, 2026, Tokyo Dec 22 – 31, 2026).
    Week 5 has no 5-city AI pair yet — it is made at Saturday's roundup, so this week's `all` AI slot is null until then. */
 "use strict";
 
@@ -2719,6 +2719,110 @@ const WT_ARCHIVE_W5 = {
     ],
     foot:"Paris — counted window Dec 21 – 30, 2026, counted in full from all 46 looks in the source posts. Colours are all main colours combined across garment areas, share of main-colour records (Women 100 / Men 84; unknown, shade-unknown and no-layer records stay in the denominator). Material is counted by look, by appearance. No week-on-week figures: this week's source mix differs from last week's, so changes are reference only."
   },
+  tokyo: {
+    heroNum:"40",
+    heroLabel:"Black × Wide-Leg Trousers 40% leads women — Black × Wide-Leg Trousers 50% leads men",
+    nLine:"n = 40 · Women 20 · Men 20",
+    intro:"Wide-leg trousers lead both genders in Tokyo, at 40% for women and 50% for men. Black is the No. 1 colour for both genders (29% of women’s colour records, 30% of men’s).",
+    groups:[
+      { label:"Women", base:"n = 20 looks", cats:[
+        wtCat("items", [
+          { name:"Wide-Leg Trousers", count:8, pct:40, note:"The No. 1 item — black in 4 of 8" },
+          { name:"Wide-Leg Jeans", count:4, pct:20 },
+          { name:"Mini Skirts", count:3, pct:15 },
+          { name:"Long Coats", count:3, pct:15 },
+          { name:"Puffer Jackets", count:3, pct:15 },
+          { name:"Knit Sweaters", count:3, pct:15 },
+          { name:"Blazers", count:2, pct:10 },
+          { name:"Leather Jackets", count:2, pct:10 },
+          { name:"Hoodies", count:2, pct:10 },
+          { name:"Cardigans", count:2, pct:10 },
+        ]),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — all parts combined, share of main-colour records (Women 80 / Men 80)", rows:[
+          { name:"Black", count:23, pct:28.7, sw:"#0B0B0C" },
+          { name:"Beige", count:5, pct:6.2, sw:"#E3D5C0" },
+          { name:"White", count:4, pct:5, sw:"#FFFFFF" },
+          { name:"Sky Blue", count:3, pct:3.8, sw:"#87CEEB" },
+          { name:"Navy", count:3, pct:3.8, sw:"#1B2A4A" },
+          { name:"Red", count:2, pct:2.5, sw:"#A6192E" },
+          { name:"Olive", count:2, pct:2.5, sw:"#6F7248" },
+          { name:"Sage", count:2, pct:2.5, sw:"#9CAF88" }
+        ], foot:"Unknown, shade-unknown (Brown women 8, men 5; Grey women 6, men 4) and no-layer records stay in the denominator. Shade-unknown rows are listed separately and never used as a headline." },
+        wtCat("silhouette", [
+          { name:"Wide Bottoms", count:12, pct:60 },
+          { name:"Wide", count:13, pct:65 },
+          { name:"Long", count:5, pct:25 },
+          { name:"Cropped", count:3, pct:15 },
+          { name:"Oversized", count:2, pct:10 },
+        ]),
+        wtCat("material", [
+          { name:"Knit (tops)", count:6, pct:30 },
+          { name:"Cotton (tops)", count:6, pct:30 },
+          { name:"Denim (bottoms)", count:4, pct:20 },
+          { name:"Wool-look (outer)", count:4, pct:20 },
+          { name:"Fur (outer)", count:2, pct:10 },
+          { name:"Down (outer)", count:2, pct:10 },
+          { name:"Leather (outer)", count:2, pct:10 },
+        ], "Counted by look, by appearance."),
+        wtCat("pattern", [
+          { name:"Plain", count:9, pct:45 },
+          { name:"Patterned", count:11, pct:55 },
+          { name:"Graphic / Print", count:4, pct:20 },
+          { name:"Stripe", count:3, pct:15 },
+          { name:"Pinstripe", count:2, pct:10 },
+        ]),
+        wtCat("details", [
+          { name:"Loafers", count:4, pct:20 },
+          { name:"Beanies", count:3, pct:15 },
+          { name:"Hobo Bags", count:2, pct:10 },
+          { name:"Shoulder Bags", count:2, pct:10 },
+          { name:"Baseball Caps", count:2, pct:10 },
+        ], "Bag and hat shares are a floor where type is unknown."),
+      ]},
+      { label:"Men", base:"n = 20 looks", cats:[
+        wtCat("items", [
+          { name:"Wide-Leg Trousers", count:10, pct:50, note:"The No. 1 item — black in 3 of 10" },
+          { name:"Long Coats", count:3, pct:15 },
+          { name:"Knit Sweaters", count:2, pct:10 },
+        ]),
+        { id:"colour", title:"Colour", note:"Palette · shade-level — all parts combined, share of main-colour records (Women 80 / Men 80)", rows:[
+          { name:"Black", count:24, pct:30, sw:"#0B0B0C" },
+          { name:"Beige", count:5, pct:6.2, sw:"#E3D5C0" },
+          { name:"Navy", count:3, pct:3.8, sw:"#1B2A4A" },
+          { name:"White", count:2, pct:2.5, sw:"#FFFFFF" },
+          { name:"Denim Blue", count:2, pct:2.5, sw:"#4A6FA5" },
+          { name:"Olive", count:2, pct:2.5, sw:"#6F7248" },
+          { name:"Light Grey", count:2, pct:2.5, sw:"#C9CCCE" }
+        ], foot:"Unknown, shade-unknown (Brown women 8, men 5; Grey women 6, men 4) and no-layer records stay in the denominator. Shade-unknown rows are listed separately and never used as a headline." },
+        wtCat("silhouette", [
+          { name:"Wide Bottoms", count:12, pct:60 },
+          { name:"Wide", count:12, pct:60 },
+          { name:"Long", count:5, pct:25 },
+        ]),
+        wtCat("material", [
+          { name:"Cotton (tops)", count:4, pct:20 },
+          { name:"Wool-look (outer)", count:3, pct:15 },
+          { name:"Leather (outer)", count:3, pct:15 },
+          { name:"Knit (tops)", count:3, pct:15 },
+          { name:"Denim (bottoms)", count:2, pct:10 },
+          { name:"Corduroy (bottoms)", count:2, pct:10 },
+        ], "Counted by look, by appearance."),
+        wtCat("pattern", [
+          { name:"Plain", count:12, pct:60 },
+          { name:"Patterned", count:8, pct:40 },
+          { name:"Graphic / Print", count:2, pct:10 },
+          { name:"Check", count:2, pct:10 },
+        ]),
+        wtCat("details", [
+          { name:"Baseball Caps", count:7, pct:35 },
+          { name:"Derby Shoes", count:5, pct:25 },
+          { name:"Crossbody Bags", count:2, pct:10 },
+          { name:"Tote Bags", count:2, pct:10 },
+        ], "Bag and hat shares are a floor where type is unknown."),
+      ]},
+    ],
+    foot:"Tokyo — counted window Dec 22 – 31, 2026, counted in full from all 40 looks in the source posts. Colours are all main colours combined across garment areas, share of main-colour records (Women 80 / Men 80; unknown, shade-unknown and no-layer records stay in the denominator). Material is counted by look, by appearance. No week-on-week figures: this week’s source mix differs from last week’s, so changes are reference only."
+  },
 };
 
 const WT_ARCHIVE_AI = {
@@ -3004,6 +3108,18 @@ const WT_ARCHIVE_AI = {
         copy:"Built from Paris men's verified elements: long coats are the No. 1 item at 48% (black in 4 of 10) and loafers sit at 19%.",
         chips:["Long coat · Black","Wide-leg trousers · Cream","Loafers"]
       }
+    },
+    tokyo: {
+      women: {
+        title:"Beige fur coat × black wide-leg trousers × loafers",
+        copy:"Built from Tokyo women’s verified elements: wide-leg trousers are the No. 1 item at 40% (black in 4 of 8) and loafers sit at 20%.",
+        chips:["Fur coat · Beige","Wide-leg trousers · Black","Loafers"]
+      },
+      men: {
+        title:"Long coat × black wide-leg trousers × baseball cap",
+        copy:"Built from Tokyo men’s verified elements: wide-leg trousers are the No. 1 item at 50% (black in 3 of 10) and baseball caps sit at 35%.",
+        chips:["Long coat","Wide-leg trousers · Black","Baseball cap"]
+      }
     }
   }
 };
@@ -3086,14 +3202,14 @@ const WT_ARCHIVE = {
       ai: {
         newyork: WT_ARCHIVE_AI.w5.newyork, london: WT_ARCHIVE_AI.w5.london,
         seoul: WT_ARCHIVE_AI.w5.seoul, paris: WT_ARCHIVE_AI.w5.paris,
-        tokyo: null, all: null
+        tokyo: WT_ARCHIVE_AI.w5.tokyo, all: null
       },
       aiKeys: {
         newyork: { women:"ny-women", men:"ny-men" },
         london: { women:"london-women", men:"london-men" },
         seoul: { women:"seoul-women", men:"seoul-men" },
         paris: { women:"paris-women", men:"paris-men" },
-        tokyo: { women:null, men:null },
+        tokyo: { women:"tokyo-women", men:"tokyo-men" },
         all: { women:null, men:null }
       }
     }
