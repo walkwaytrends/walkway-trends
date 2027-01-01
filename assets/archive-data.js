@@ -2252,12 +2252,129 @@ const WT_ARCHIVE_W4 = {
 };
 
 /* Walkway Trends — archive data, Week 5 (2026-W53 week)
-   Generated from files/canonical-data.json. Week 5 covers Dec 28, 2026 – Jan 3, 2027; each city counted its own window inside it (New York Dec 18 – 27, 2026, London Dec 19 – 28, 2026, Seoul Dec 20 – 29, 2026, Paris Dec 21 – 30, 2026, Tokyo Dec 22 – 31, 2026).
+   Generated from files/canonical-data.json. Week 5 covers Dec 18 – 31, 2026; each city counted its own window inside it (New York Dec 18 – 27, 2026, London Dec 19 – 28, 2026, Seoul Dec 20 – 29, 2026, Paris Dec 21 – 30, 2026, Tokyo Dec 22 – 31, 2026).
    Week 5 has no 5-city AI pair yet — it is made at Saturday's roundup, so this week's `all` AI slot is null until then. */
 "use strict";
 
 
 const WT_ARCHIVE_W5 = {
+  all: {
+    heroNum:"275",
+    heroLabel:"Long coats lead in all five cities — black is No.1 colour everywhere, wide-leg trousers and knit sweaters in every city",
+    nLine:"n = 275 · New York 66 · London 56 · Seoul 67 · Paris 46 · Tokyo 40",
+    intro:"Long coats (71 of 275 looks, 25.8%), wide-leg trousers (57, 20.7%) and knit sweaters (34, 12.4%) appear in all five cities, though long coats are weaker in Seoul and Tokyo and wide-leg trousers weaker in Seoul and Paris. Black is the No.1 colour for women and men in every city — 268 of 1,100 main-colour records (24.4% of records, not looks) — and beige (29 records) and sky blue (28) appear in all five cities. Jeans (34, 12.4%) appear in two cities; Seoul, Paris and Tokyo record wide-leg jeans separately (17). Each city was counted over its own 10 days, from Dec 18 – 27, 2026 in New York to Dec 22 – 31 in Tokyo.",
+    groups:[{ label:"", base:"", cats:[
+      wtCat("items", [
+        { name:"Long Coats", count:71, pct:25.8, note:"No.1 item, in all 5 cities but uneven — London 25 of 56 looks (44.6%), Paris 15 of 46 (32.6%) and New York 20 of 66 (30.3%); weaker in Tokyo (6 of 40, 15.0%) and Seoul (5 of 67, 7.5%)" },
+        { name:"Wide-Leg Trousers", count:57, pct:20.7, note:"In all 5 cities — Tokyo highest at 18 of 40 looks (45.0%); weaker in Paris (4 of 46, 8.7%) and Seoul (4 of 67, 6.0%, men only)" },
+        { name:"Jeans", count:34, pct:12.4, note:"2 cities only — New York, London; Seoul, Paris and Tokyo record Wide-Leg Jeans as a separate row, so this is not a five-city common item and the two rows are not merged" },
+        { name:"Knit Sweaters", count:34, pct:12.4, note:"In all 5 cities — Paris highest at 10 of 46 looks (21.7%); a lower bound, as tops type is unrecorded for many looks" },
+        { name:"Leather Jackets", count:23, pct:8.4, note:"In all 5 cities, but weak in Paris and Tokyo (2 of 46 and 2 of 40)" },
+        { name:"Puffer Jackets", count:20, pct:7.3, note:"3 cities only — New York, Seoul, Tokyo; Seoul-led (12 of 67)" },
+        { name:"Wide-Leg Jeans", count:17, pct:6.2, note:"3 cities only — Seoul, Paris, Tokyo; kept separate from Jeans" },
+        { name:"Hoodies", count:12, pct:4.4, note:"3 cities only — London, Seoul, Tokyo" },
+        { name:"Mini Skirts", count:10, pct:3.6, note:"3 cities only — Seoul, Paris, Tokyo" },
+        { name:"Straight Trousers", count:9, pct:3.3, note:"1 city only — New York" },
+        { name:"Fur Jackets", count:7, pct:2.5, note:"2 cities only — Seoul, Paris" },
+        { name:"Leggings", count:7, pct:2.5, note:"2 cities only — New York, London" },
+        { name:"Tailored Jackets", count:6, pct:2.2, note:"1 city only — Paris" },
+        { name:"Blazers", count:4, pct:1.5, note:"2 cities only — Paris, Tokyo" },
+        { name:"Cardigans", count:4, pct:1.5, note:"2 cities only — Seoul, Tokyo" },
+        { name:"Sweatshirts", count:4, pct:1.5, note:"1 city only — Seoul" },
+        { name:"Cargo Trousers", count:3, pct:1.1, note:"1 city only — Seoul" },
+        { name:"Work Jackets", count:3, pct:1.1, note:"1 city only — New York" },
+        { name:"Jogger Pants", count:2, pct:0.7, note:"1 city only — London" },
+        { name:"Long Skirts", count:2, pct:0.7, note:"1 city only — London" },
+        { name:"Sweatpants", count:2, pct:0.7, note:"1 city only — Seoul" },
+        { name:"Trench Coats", count:2, pct:0.7, note:"1 city only — Paris" },
+        { name:"Varsity Jackets", count:2, pct:0.7, note:"1 city only — Seoul" },
+      ], "Counts sum the city panels' rows; a city or gender with no row is not necessarily zero, so sums are panel-row lower bounds. Fur Items 12 (New York and London women) is a catch-all and is listed here, not as a trend row. Count-1 rows are not displayed."),
+      { id:"colour", title:"Colour", note:"Palette · shade-level — all parts combined, share of 1,100 main-colour records (Women 580 / Men 520)", rows:[
+        { name:"Black", count:268, pct:24.4, note:"No.1 colour for women and men in all 5 cities — share of main-colour records, not looks (see foot)", sw:"#0B0B0C" },
+        { name:"White", count:51, pct:4.6, note:"In all 5 cities", sw:"#FFFFFF" },
+        { name:"Beige", count:29, pct:2.6, note:"In all 5 cities — share of main-colour records, not looks; thickest in Tokyo (10 records), thinnest in New York (3)", sw:"#E3D5C0" },
+        { name:"Sky Blue", count:28, pct:2.5, note:"In all 5 cities — share of main-colour records, not looks", sw:"#87CEEB" },
+        { name:"Navy", count:24, pct:2.2, note:"4 cities — no Paris row", sw:"#1B2A4A" },
+        { name:"Charcoal", count:23, pct:2.1, note:"4 cities — no Tokyo row; grey family, not counted into black; share of main-colour records, not looks", sw:"#3A3F44" },
+        { name:"Cream", count:21, pct:1.9, note:"3 cities only — New York, London, Paris", sw:"#F5EEDD" },
+        { name:"Olive", count:20, pct:1.8, note:"4 cities — no Paris row", sw:"#6F7248" },
+        { name:"Chocolate", count:19, pct:1.7, note:"3 cities only — New York, London, Seoul", sw:"#3B2416" },
+        { name:"Mid Grey", count:14, pct:1.3, note:"1 city only — Seoul", sw:"#8A8D91" },
+        { name:"Tan", count:14, pct:1.3, note:"4 cities — no Tokyo row", sw:"#D2B48C" },
+        { name:"Red", count:11, pct:1, note:"In all 5 cities but women only — share of main-colour records, not looks", sw:"#A6192E" },
+        { name:"Indigo", count:10, pct:0.9, note:"3 cities only — New York, London, Paris", sw:"#2C3E70" },
+        { name:"Denim Blue", count:8, pct:0.7, note:"3 cities only — Seoul, Paris, Tokyo", sw:"#4A6FA5" },
+        { name:"Light Grey", count:7, pct:0.6, note:"3 cities only — London, Seoul, Tokyo", sw:"#C9CCCE" },
+        { name:"Camel", count:6, pct:0.5, note:"1 city only — London", sw:"#C19A6B" },
+        { name:"Ivory", count:2, pct:0.2, note:"1 city only — Seoul", sw:"#FFFFF0" },
+        { name:"Khaki", count:2, pct:0.2, note:"1 city only — Seoul", sw:"#8A7D5A" },
+        { name:"Sage", count:2, pct:0.2, note:"1 city only — Tokyo", sw:"#9CAF88" },
+        { name:"Taupe", count:2, pct:0.2, note:"1 city only — London", sw:"#8B7D6B" }
+      ], foot:"Every city counts a four-part frame (looks x 4), and unknown, shade-unknown and no-layer records stay in the denominator, so colour rows sum to 563 of 1,100 records. Multicolour 2 is listed here, never as a headline row. Count-1 rows are not displayed." },
+      wtCat("silhouette", [
+        { name:"Wide", count:105, pct:38.2, note:"In all 5 cities but Paris is far lower (7 of 46, 15.2%) than the other four (34.3–62.5%); Wide and Wide Bottoms are overlapping tags kept as separate rows, not merged" },
+        { name:"Wide Bottoms", count:101, pct:36.7, note:"In all 5 cities, Paris lower (7 of 46, 15.2%); overlaps the Wide tag and is kept separate, not merged" },
+        { name:"Long", count:89, pct:32.4, note:"In all 5 cities but uneven — London 34 of 56 (60.7%), Seoul 5 of 67 (7.5%)" },
+        { name:"Cropped", count:40, pct:14.5, note:"In all 5 cities" },
+        { name:"Oversized", count:35, pct:12.7, note:"4 cities — no Paris row" },
+        { name:"Straight", count:32, pct:11.6, note:"3 cities only — New York, London, Paris" },
+        { name:"Slim", count:23, pct:8.4, note:"4 cities — no Tokyo row" },
+        { name:"Straight Bottoms", count:12, pct:4.4, note:"1 city only — New York" },
+        { name:"Defined Waist", count:8, pct:2.9, note:"1 city only — New York" },
+        { name:"Tailored", count:6, pct:2.2, note:"1 city only — Paris" },
+      ], "Wide and Wide Bottoms are overlapping tags kept as separate rows as recorded — not merged. Wide and Baggy, Slim and Tailored are also kept separate."),
+      wtCat("material", [
+        { name:"Denim (bottoms)", count:63, pct:22.9, note:"In all 5 cities — counted by appearance" },
+        { name:"Knit (tops)", count:39, pct:14.2, note:"In all 5 cities (Seoul women only) — material of tops overall, a different definition from the Knit Sweaters item row" },
+        { name:"Wool-look (outer)", count:26, pct:9.5, note:"3 cities only — Seoul, Paris, Tokyo; wool-look by appearance, not confirmed wool" },
+        { name:"Fur / Faux Fur (outer)", count:24, pct:8.7, note:"4 cities — no Tokyo row (Tokyo records Fur (outer) separately, not merged); real and faux fur are not separated" },
+        { name:"Leather (outer)", count:23, pct:8.4, note:"In all 5 cities — counted by appearance; some city/gender rows are missing, so this is a panel-row lower bound" },
+        { name:"Cotton (tops)", count:19, pct:6.9, note:"2 cities only — Paris, Tokyo" },
+        { name:"Leather (shoes)", count:17, pct:6.2, note:"3 cities only — London, Seoul, Paris" },
+        { name:"Nylon (outer)", count:14, pct:5.1, note:"1 city only — Seoul" },
+        { name:"Shearling (outer)", count:6, pct:2.2, note:"3 cities only — New York, London, Paris" },
+        { name:"Denim (outer)", count:3, pct:1.1, note:"1 city only — New York" },
+        { name:"Corduroy (bottoms)", count:2, pct:0.7, note:"1 city only — Tokyo" },
+        { name:"Cotton (outer)", count:2, pct:0.7, note:"1 city only — Paris" },
+        { name:"Down (outer)", count:2, pct:0.7, note:"1 city only — Tokyo" },
+        { name:"Fur (outer)", count:2, pct:0.7, note:"1 city only — Tokyo" },
+        { name:"Leather (bottoms)", count:2, pct:0.7, note:"1 city only — London" },
+      ], "Counted by look, by appearance (wool is Wool-look; real and faux fur are not separated). All five cities record material by garment part this week, but coverage differs by city and gender (for example Wool-look (outer) in 3 cities, Cotton (tops) in 2, Leather (shoes) in 3 cities, men only), so rows are panel-row lower bounds and levels are not directly comparable. Fur / Faux Fur (outer) and Tokyo's Fur (outer) are kept as recorded, not merged."),
+      wtCat("pattern", [
+        { name:"Plain", count:196, pct:71.3, note:"In all 5 cities — highest in London (51 of 56, 91.1%), lowest in Tokyo (21 of 40, 52.5%)" },
+        { name:"Graphic / Print", count:17, pct:6.2, note:"3 cities only — Seoul, Paris, Tokyo" },
+        { name:"Graphic", count:10, pct:3.6, note:"1 city only — New York" },
+        { name:"Stripe", count:8, pct:2.9, note:"2 cities only — Seoul, Tokyo" },
+        { name:"Check", count:5, pct:1.8, note:"2 cities only — Paris, Tokyo" },
+        { name:"Pinstripe", count:4, pct:1.5, note:"2 cities only — Paris, Tokyo" },
+        { name:"Camo", count:3, pct:1.1, note:"1 city only — Seoul" },
+        { name:"Herringbone", count:2, pct:0.7, note:"1 city only — Paris" },
+        { name:"Leopard", count:2, pct:0.7, note:"1 city only — Seoul" },
+        { name:"Paisley", count:2, pct:0.7, note:"1 city only — New York" },
+      ], "Patterned 79 and Check (type unknown) 9 are listed here, never as headline rows. Graphic / Print (Paris, Seoul, Tokyo) and Graphic (New York), and Check (Paris, Tokyo), are kept as recorded. Count-1 rows are not displayed."),
+      wtCat("details", [
+        { name:"Baseball Caps", count:40, pct:14.5, note:"In all 5 cities — men 30 of 130 looks, women 10 of 145" },
+        { name:"Shoulder Bags", count:31, pct:11.3, note:"In all 5 cities — women 27 of 145 looks, men 4 of 130" },
+        { name:"Sunglasses", count:30, pct:10.9, note:"3 cities only — New York, London, Paris, and concentrated in New York (20 of 66); not a five-city common detail" },
+        { name:"Beanies", count:17, pct:6.2, note:"4 cities — no Paris row" },
+        { name:"Loafers", count:14, pct:5.1, note:"3 cities only — London, Paris, Tokyo" },
+        { name:"Derby Shoes", count:13, pct:4.7, note:"3 cities only — Seoul, Paris, Tokyo" },
+        { name:"Top-Handle Bags", count:13, pct:4.7, note:"3 cities only — New York, London, Paris" },
+        { name:"Tote Bags", count:12, pct:4.4, note:"3 cities only — New York, London, Tokyo" },
+        { name:"Crossbody Bags", count:10, pct:3.6, note:"3 cities only — New York, London, Tokyo" },
+        { name:"Glasses", count:10, pct:3.6, note:"2 cities only — New York, Seoul" },
+        { name:"Mid-Cut Boots", count:8, pct:2.9, note:"2 cities only — Seoul, Paris" },
+        { name:"Knee-High Boots", count:5, pct:1.8, note:"1 city only — Paris" },
+        { name:"Shopping Bags", count:5, pct:1.8, note:"1 city only — New York" },
+        { name:"Clutch Bags", count:4, pct:1.5, note:"2 cities only — London, Paris" },
+        { name:"Shopper Bags", count:4, pct:1.5, note:"1 city only — London" },
+        { name:"Fur Hats", count:3, pct:1.1, note:"1 city only — London" },
+        { name:"Berets", count:2, pct:0.7, note:"1 city only — Paris" },
+        { name:"Hobo Bags", count:2, pct:0.7, note:"1 city only — Tokyo" },
+      ], "Bags and hats are counted by kind. Count-1 rows are not displayed."),
+    ]}],
+    foot:"Week 5 totals: New York counted Dec 18 – 27, 2026, London Dec 19 – 28, Seoul Dec 20 – 29, Paris Dec 21 – 30 and Tokyo Dec 22 – 31 (each 10 days to 1 day before its posting day). Each count sums the five city panels' women and men rows; item, silhouette, material, pattern and detail % are shares of all 275 looks, colour % are shares of 1,100 main-colour records (every city counts a four-part frame, with unknown records staying in the denominator, so colour rows sum to 563 of 1,100). A city or gender with no row for an element is not necessarily zero — sums are panel-row based and read as lower bounds. Catch-all rows are not shown as trend rows: Fur Items 12 of 275 looks; Multicolour 2 of 1,100 colour records; Patterned 79 and Check (type unknown) 9 of 275 looks. Count-1 rows are not displayed. No week-on-week figures: city sizes, source mix and counting frames differ too much from last week to compare."
+  },
   newyork: {
     heroNum:"66",
     heroLabel:"Jeans 40% leads women — Black × Straight Trousers 29% leads men",
@@ -3198,7 +3315,7 @@ const WT_ARCHIVE = {
     "2026-12-28": {
       label: "Week 5 · Dec 28, 2026 – Jan 3, 2027",
       panels: WT_ARCHIVE_W5,
-      all: null,
+      all: WT_ARCHIVE_W5.all,
       ai: {
         newyork: WT_ARCHIVE_AI.w5.newyork, london: WT_ARCHIVE_AI.w5.london,
         seoul: WT_ARCHIVE_AI.w5.seoul, paris: WT_ARCHIVE_AI.w5.paris,
@@ -3210,7 +3327,7 @@ const WT_ARCHIVE = {
         seoul: { women:"seoul-women", men:"seoul-men" },
         paris: { women:"paris-women", men:"paris-men" },
         tokyo: { women:"tokyo-women", men:"tokyo-men" },
-        all: { women:null, men:null }
+        all: { women:"saturday-women", men:"saturday-men" }
       }
     }
   }
