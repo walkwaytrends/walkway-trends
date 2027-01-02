@@ -2253,7 +2253,7 @@ const WT_ARCHIVE_W4 = {
 
 /* Walkway Trends — archive data, Week 5 (2026-W53 week)
    Generated from files/canonical-data.json. Week 5 covers Dec 18 – 31, 2026; each city counted its own window inside it (New York Dec 18 – 27, 2026, London Dec 19 – 28, 2026, Seoul Dec 20 – 29, 2026, Paris Dec 21 – 30, 2026, Tokyo Dec 22 – 31, 2026).
-   Week 5 has no 5-city AI pair yet — it is made at Saturday's roundup, so this week's `all` AI slot is null until then. */
+   Week 5 has its 5-city AI pair from Saturday's roundup. */
 "use strict";
 
 
@@ -3237,6 +3237,18 @@ const WT_ARCHIVE_AI = {
         copy:"Built from Tokyo men’s verified elements: wide-leg trousers are the No. 1 item at 50% (black in 3 of 10) and baseball caps sit at 35%.",
         chips:["Long coat","Wide-leg trousers · Black","Baseball cap"]
       }
+    },
+    all: {
+      women: {
+        title:"Black long coat × sky blue knit sweater × black wide-leg trousers × black shoulder bag",
+        copy:"Built from the week's counted elements: a black long coat over a sky blue knit sweater and black wide-leg trousers, with a black shoulder bag. Long coats are the No.1 item across the five cities at 71 of 275 looks (25.8%), wide-leg trousers second at 57 (20.7%) and knit sweaters third at 34 (12.4%); black is the No.1 colour for women and men in every city (268 of 1,100 main-colour records), and sky blue appears in all five cities (16 of 580 women's records). Long coats are weaker in Seoul and Tokyo.",
+        chips:["Long coat · Black","Knit sweater · Sky Blue","Wide-leg trousers · Black","Shoulder bag · Black"]
+      },
+      men: {
+        title:"Black long coat × beige knit sweater × black wide-leg trousers",
+        copy:"Built from the week's counted elements: a black long coat over a beige knit sweater and black wide-leg trousers. Long coats lead men's items across the five cities at 38 of 130 looks (29.2%), ahead of wide-leg trousers at 30 (23.1%) and knit sweaters at 18 (13.8%); black is the No.1 colour for men in every city (135 of 520 main-colour records), and beige appears in all five cities (10 of 520 men's records).",
+        chips:["Long coat · Black","Knit sweater · Beige","Wide-leg trousers · Black"]
+      }
     }
   }
 };
@@ -3319,7 +3331,7 @@ const WT_ARCHIVE = {
       ai: {
         newyork: WT_ARCHIVE_AI.w5.newyork, london: WT_ARCHIVE_AI.w5.london,
         seoul: WT_ARCHIVE_AI.w5.seoul, paris: WT_ARCHIVE_AI.w5.paris,
-        tokyo: WT_ARCHIVE_AI.w5.tokyo, all: null
+        tokyo: WT_ARCHIVE_AI.w5.tokyo, all: WT_ARCHIVE_AI.w5.all
       },
       aiKeys: {
         newyork: { women:"ny-women", men:"ny-men" },
